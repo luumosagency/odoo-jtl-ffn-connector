@@ -617,7 +617,7 @@ class TestJtlReturnImport(JtlReturnImportCase):
         self.assertIn(f'/web/content/{attachment.id}', action['url'])
 
         rows = list(csv.DictReader(io.StringIO(
-            base64.b64decode(attachment.datas).decode('utf-8'))))
+            bytes(attachment.raw).decode('utf-8'))))
         self.assertEqual([r['returnId'] for r in rows], ['R3', 'R2', 'R1', 'R0'])
         self.assertEqual([r['merchantReturnNumber'] for r in rows[:1]], ['Return#R3'])
         # none of them matches an outbound, so every row says why
@@ -995,14 +995,7 @@ class TestJtlReturnTopUp(JtlCrossOrderCase):
             self.instance)
         move_405 = delivery.move_ids.filtered(
             lambda m: m.product_id == self.product_405)
-        wizard = self.env['stock.return.picking'].create({
-            'picking_id': delivery.id,
-            'product_return_moves': [(0, 0, {
-                'product_id': self.product_405.id, 'quantity': 1,
-                'move_id': move_405.id, 'to_refund': True,
-            })],
-        })
-        wizard._create_return()
+        self.Line._jtl_return_picking_for_claims(delivery, [(move_405, 1, {})])
         pickings_before = len(so.picking_ids)
 
         both = self._parcel(delivery, ['JF-FUEGO-365', 'JF-FUEGO-405'],
@@ -1046,7 +1039,7 @@ class TestJtlReturnTopUp(JtlCrossOrderCase):
         # Watermark stops at the held return so the next tick sees it again.
         self.assertEqual(self.instance.jtl_return_import_watermark, scanning)
 
-        self.env['ir.config_parameter'].sudo().set_param(
+        self.env['ir.config_parameter'].sudo().set_str(
             'jtl_ffn_connector_by_luumos.return_settle_minutes', '0')
         self.instance.jtl_return_import_watermark = start
         with patch.object(type(self.instance), '_make_jtl_api_call',

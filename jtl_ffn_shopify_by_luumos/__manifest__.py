@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'JTL FFN Connector: Shopify Bridge',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'category': 'Inventory/Inventory',
     'summary': 'Connects the JTL Fulfillment Network connector to Shopify '
                'Connector by Luumos: deliveries and returns in step with Shopify',

@@ -49,8 +49,8 @@ class ResConfigSettings(models.TransientModel):
    def set_values(self):
        res = super().set_values()
        discuss_param = ','.join(str(uid) for uid in self.luumos_jtl_discuss_alert_user_ids.ids) if self.luumos_jtl_discuss_alert_user_ids else ''
-       self.env['ir.config_parameter'].sudo().set_param('jtl_ffn_connector_by_luumos.discuss_alert_user_ids', discuss_param)
-       self.env['ir.config_parameter'].sudo().set_param(
+       self.env['ir.config_parameter'].sudo().set_str('jtl_ffn_connector_by_luumos.discuss_alert_user_ids', discuss_param)
+       self.env['ir.config_parameter'].sudo().set_str(
            'jtl_ffn_connector_by_luumos.rts_user_ids',
            ','.join(str(uid) for uid in self.luumos_jtl_rts_user_ids.ids))
        if self.luumos_jtl_discuss_alert_user_ids:
@@ -59,10 +59,10 @@ class ResConfigSettings(models.TransientModel):
 
    def get_values(self):
        res = super().get_values()
-       param = (self.env['ir.config_parameter'].sudo().get_param('jtl_ffn_connector_by_luumos.discuss_alert_user_ids') or '').strip()
+       param = (self.env['ir.config_parameter'].sudo().get_str('jtl_ffn_connector_by_luumos.discuss_alert_user_ids') or '').strip()
        user_ids = [int(x) for x in param.split(',') if x.strip().isdigit()]
        res['luumos_jtl_discuss_alert_user_ids'] = [(6, 0, user_ids)]
-       param = (self.env['ir.config_parameter'].sudo().get_param('jtl_ffn_connector_by_luumos.rts_user_ids') or '').strip()
+       param = (self.env['ir.config_parameter'].sudo().get_str('jtl_ffn_connector_by_luumos.rts_user_ids') or '').strip()
        res['luumos_jtl_rts_user_ids'] = [(6, 0, [int(x) for x in param.split(',') if x.strip().isdigit()])]
        return res
 

@@ -106,7 +106,7 @@ class TestMarketplaceReturnRefund(JtlReturnImportCase):
         self.assertEqual(refund.amount, credit_note.amount_total)
         self.assertEqual(refund.currency_id, credit_note.currency_id)
         self.assertEqual(refund.memo, credit_note.name)
-        self.assertIn(refund.state, ('in_process', 'paid'))
+        self.assertIn(refund.state, ('paid', 'reconciled'))
         self.assertIn(refund, credit_note._get_reconciled_payments())
         self.assertEqual(credit_note.amount_residual, 0.0)
         self.assertIn(credit_note.payment_state, ('paid', 'in_payment'))

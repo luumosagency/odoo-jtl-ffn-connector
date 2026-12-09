@@ -362,7 +362,7 @@ class JTLConnector(models.Model):
     def default_get(self, fields_list):
         """ Override create to add the sequence number """
         res = super().default_get(fields_list)
-        base_url = self.env['ir.config_parameter'].sudo().get_param('web.base.url')
+        base_url = self.env['ir.config_parameter'].sudo().get_str('web.base.url')
         res['jtl_redirect_uri'] = f"{base_url}/luumos_jtl/oauth/callback"
         return res
 
@@ -1232,8 +1232,8 @@ class JTLConnector(models.Model):
         try:
             base_endpoint = '/api/v1/merchant/stocks/updates'
             to_date = datetime.utcnow() - timedelta(minutes=5)
-            lookback_days = int(self.env['ir.config_parameter'].sudo().get_param(
-                'jtl_ffn_connector_by_luumos.stock_delta_max_lookback_days', 2) or 2)
+            lookback_days = self.env['ir.config_parameter'].sudo().get_int(
+                'jtl_ffn_connector_by_luumos.stock_delta_max_lookback_days', 2) or 2
             oldest_from = to_date - timedelta(days=lookback_days)
 
             endpoint = instance.last_stock_next_page or False
@@ -1806,7 +1806,7 @@ class JTLConnector(models.Model):
         attachment = self.env['ir.attachment'].create({
             'name': attachment_name,
             'type': 'binary',
-            'datas': base64.b64encode(csv_bytes),
+            'raw': csv_bytes,
             'res_model': 'luumos.jtl.connector',
             'res_id': instance.id,
             'mimetype': 'text/csv',
@@ -2002,7 +2002,7 @@ class JTLConnector(models.Model):
         attachment = self.env['ir.attachment'].create({
             'name': attachment_name,
             'type': 'binary',
-            'datas': base64.b64encode(csv_bytes),
+            'raw': csv_bytes,
             'res_model': 'luumos.jtl.connector',
             'res_id': instance.id,
             'mimetype': 'text/csv',
@@ -2289,7 +2289,7 @@ class JTLConnector(models.Model):
     def _jtl_po_cutoff_time(self):
         """The fulfiller's purchase order cutoff as a local time (see
         ``jtl_tz``), from the config parameter (HH:MM), default 17:30."""
-        raw = (self.env['ir.config_parameter'].sudo().get_param(self.PO_CUTOFF_PARAM) or '').strip()
+        raw = (self.env['ir.config_parameter'].sudo().get_str(self.PO_CUTOFF_PARAM) or '').strip()
         try:
             hour, minute = (int(part) for part in raw.split(':')[:2])
             return dt_time(hour, minute)
@@ -3032,7 +3032,7 @@ class JTLConnector(models.Model):
         attachment = self.env['ir.attachment'].create([{
             'name': 'JTL_Outbounds.xlsx',
             'type': 'binary',
-            'datas': base64.b64encode(output.read()),
+            'raw': output.read(),
             'res_model': self._name,
             'res_id': self.id,
             'mimetype': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
@@ -3110,7 +3110,7 @@ class JTLConnector(models.Model):
         return self.env['ir.attachment'].create([{
             'name': attachment_name,
             'type': 'binary',
-            'datas': base64.b64encode(buf.getvalue().encode('utf-8')),
+            'raw': buf.getvalue().encode('utf-8'),
             'res_model': 'luumos.jtl.connector',
             'res_id': self.id,
             'mimetype': 'text/csv',
@@ -3213,7 +3213,7 @@ class JTLConnector(models.Model):
         attachment = self.env['ir.attachment'].create([{
             'name': 'JTL_Returns.xlsx',
             'type': 'binary',
-            'datas': base64.b64encode(output.read()),
+            'raw': output.read(),
             'res_model': self._name,
             'res_id': self.id,
             'mimetype': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
@@ -3232,7 +3232,7 @@ class JTLConnector(models.Model):
         """
         def delete_old_records(model_name, days_param, log_prefix, state_filter=True, limit=100):
             try:
-                days = int(self.env['ir.config_parameter'].sudo().get_param(days_param, default='0'))
+                days = self.env['ir.config_parameter'].sudo().get_int(days_param)
                 if not days:
                     return
                 domain = [('create_date', '<', datetime.now() - timedelta(days=days))]
@@ -3245,7 +3245,7 @@ class JTLConnector(models.Model):
                 _logger.error("Failed to delete %s: %s", log_prefix, e)
 
         # Delete Queues
-        if self.env['ir.config_parameter'].sudo().get_param(
+        if self.env['ir.config_parameter'].sudo().get_bool(
                 'jtl_ffn_connector_by_luumos.luumos_jtl_is_queue_delete'):
             delete_old_records('luumos.jtl.product.data.queue',
                                'jtl_ffn_connector_by_luumos.luumos_jtl_product_queue_dlt',
@@ -3260,7 +3260,7 @@ class JTLConnector(models.Model):
                                'jtl_ffn_connector_by_luumos.luumos_jtl_inbound_queue_dlt',
                                'JTL inbound queues')
         # Delete Logs
-        if self.env['ir.config_parameter'].sudo().get_param(
+        if self.env['ir.config_parameter'].sudo().get_bool(
                 'jtl_ffn_connector_by_luumos.luumos_jtl_is_logs_delete'):
             delete_old_records('luumos.jtl.log.lines', 'jtl_ffn_connector_by_luumos.luumos_jtl_logs_dlt',
                                'JTL log lines', state_filter=False, limit=200)

@@ -56,7 +56,7 @@ class JTLLogLines(models.Model):
             return
 
         params = self.env['ir.config_parameter'].sudo()
-        user_ids_param = (params.get_param('jtl_ffn_connector_by_luumos.discuss_alert_user_ids') or '').strip()
+        user_ids_param = (params.get_str('jtl_ffn_connector_by_luumos.discuss_alert_user_ids') or '').strip()
         if not user_ids_param:
             return
 

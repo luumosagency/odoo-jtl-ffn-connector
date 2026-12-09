@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-09 11:02+0000\n"
 "PO-Revision-Date: 2026-12-09 11:02+0000\n"
@@ -15,6 +15,26 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.10.3\n"
+
+#. module: jtl_ffn_connector_by_luumos
+msgid ""
+"\n"
+"Connects Odoo to the JTL Fulfillment Network (JTL FFN) Merchant API.\n"
+"\n"
+"- Products and pictures go to JTL, stock levels come back.\n"
+"- Ready deliveries become JTL outbounds; tracking comes back and the delivery is validated.\n"
+"- Receipts become JTL inbounds, one per receipt or one nightly batch per supplier.\n"
+"- Returns booked at JTL become return pickings and credit notes in Odoo.\n"
+"- Every call is logged; failed jobs retry from a queue.\n"
+msgstr ""
+"\n"
+"Collega Odoo alla Merchant API del JTL Fulfillment Network (JTL FFN).\n"
+"\n"
+"- Prodotti e immagini vanno a JTL, le giacenze tornano indietro.\n"
+"- Le consegne pronte diventano outbound JTL; il tracciamento torna indietro e la consegna viene convalidata.\n"
+"- I ricevimenti diventano inbound JTL, uno per ricevimento o un lotto notturno per fornitore.\n"
+"- I resi registrati da JTL diventano trasferimenti di reso e note di credito in Odoo.\n"
+"- Ogni chiamata viene registrata; le operazioni non riuscite vengono ritentate da una coda.\n"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
@@ -215,6 +235,10 @@ msgstr "Attività"
 #. module: jtl_ffn_connector_by_luumos
 msgid "Activity Exception Decoration"
 msgstr "Decorazione eccezione attività"
+
+#. module: jtl_ffn_connector_by_luumos
+msgid "Activity Plans"
+msgstr "Piani attività"
 
 #. module: jtl_ffn_connector_by_luumos
 msgid "Activity State"
@@ -585,6 +609,10 @@ msgid "Delete Queue"
 msgstr "Elimina coda"
 
 #. module: jtl_ffn_connector_by_luumos
+msgid "Delivery Method"
+msgstr "Metodo di consegna"
+
+#. module: jtl_ffn_connector_by_luumos
 msgid "Delivery Order"
 msgstr "Ordine di consegna"
 
@@ -733,10 +761,6 @@ msgstr "Follower"
 #. module: jtl_ffn_connector_by_luumos
 msgid "Followers (Partners)"
 msgstr "Follower (partner)"
-
-#. module: jtl_ffn_connector_by_luumos
-msgid "Font awesome icon e.g. fa-tasks"
-msgstr "Icona Font Awesome, ad es. fa-tasks"
 
 #. module: jtl_ffn_connector_by_luumos
 msgid "For delta-cron-created queues, the toDate of the delta fetch that produced this queue. Used by luumos.jtl.connector._try_advance_stock_high_water_mark to advance the instance-level luumos_jtl_last_stock_sync_date only after this queue is fully applied."
@@ -1027,6 +1051,10 @@ msgstr "Giacenza JTL FFN"
 #. module: jtl_ffn_connector_by_luumos
 msgid "JTL FX Rate"
 msgstr "Tasso di cambio JTL"
+
+#. module: jtl_ffn_connector_by_luumos
+msgid "JTL Fulfillment Network Connector by Luumos"
+msgstr "JTL Fulfillment Network Connector by Luumos"
 
 #. module: jtl_ffn_connector_by_luumos
 msgid "JTL Inbound Batch"
@@ -1619,6 +1647,10 @@ msgid "Marketplace return: refund payment %(payment)s registered on %(journal)s;
 msgstr "Reso marketplace: pagamento di rimborso %(payment)s registrato su %(journal)s; rimborsa il cliente sul marketplace."
 
 #. module: jtl_ffn_connector_by_luumos
+msgid "Material Symbols icon e.g. checklist"
+msgstr "Icona Material Symbols, ad es. elenco di controllo"
+
+#. module: jtl_ffn_connector_by_luumos
 msgid "Max drift+stale SKUs corrected per action_reconcile_stock_apply run. Bounds writes per tick; larger drift sets carry over to the next run."
 msgstr "Numero massimo di SKU con scostamento o obsoleti corretti per esecuzione di action_reconcile_stock_apply. Limita le scritture per passaggio; gli insiemi più grandi vengono rimandati all'esecuzione successiva."
 
@@ -1711,6 +1743,10 @@ msgstr "Lotti inbound notturni"
 #. module: jtl_ffn_connector_by_luumos
 msgid "Nightly per-supplier JTL batch this picking was included in under the aggregated inbound handling mode. Blank for pickings handled via the legacy 1:1 flow."
 msgstr "Lotto JTL notturno per fornitore in cui questo trasferimento è stato incluso in modalità inbound aggregata. Vuoto per i trasferimenti gestiti con il vecchio flusso 1:1."
+
+#. module: jtl_ffn_connector_by_luumos
+msgid "No"
+msgstr "No"
 
 #. module: jtl_ffn_connector_by_luumos
 msgid "No API calls logged yet."
@@ -2375,6 +2411,10 @@ msgid "Run the purchase order's standard Create Bill afterwards. The draft bill 
 msgstr "Esegui poi la funzione standard \"Crea fattura\" dell'ordine di acquisto. La fattura in bozza copre tutto ciò che resta da fatturare sull'ordine, non solo questa eccedenza; viene proposta quando l'ordine non era già in attesa di fattura."
 
 #. module: jtl_ffn_connector_by_luumos
+msgid "Run your fulfillment through the JTL Fulfillment Network: products, stock, deliveries, receipts and returns"
+msgstr "La tua logistica tramite il JTL Fulfillment Network: prodotti, giacenze, consegne, ricevimenti e resi"
+
+#. module: jtl_ffn_connector_by_luumos
 msgid "SKU"
 msgstr "SKU"
 
@@ -2471,10 +2511,6 @@ msgstr "Impostazioni"
 #. module: jtl_ffn_connector_by_luumos
 msgid "Shipping Method"
 msgstr "Metodo di spedizione"
-
-#. module: jtl_ffn_connector_by_luumos
-msgid "Shipping Methods"
-msgstr "Metodi di spedizione"
 
 #. module: jtl_ffn_connector_by_luumos
 msgid "Shows the date of validation of the Transfer through JTL Connector."
@@ -2907,14 +2943,6 @@ msgstr "Magazzino"
 #. module: jtl_ffn_connector_by_luumos
 msgid "Warehouse Sync"
 msgstr "Sincronizzazione magazzini"
-
-#. module: jtl_ffn_connector_by_luumos
-msgid "Website Messages"
-msgstr "Messaggi sito web"
-
-#. module: jtl_ffn_connector_by_luumos
-msgid "Website communication history"
-msgstr "Cronologia comunicazioni sito web"
 
 #. module: jtl_ffn_connector_by_luumos
 msgid "When enabled, this mapping applies to all destination locations."

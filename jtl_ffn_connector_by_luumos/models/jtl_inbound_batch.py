@@ -306,7 +306,7 @@ class JTLInboundBatch(models.Model):
             moves.append((0, 0, {
                 'product_id': product.id,
                 'product_uom_qty': qty,
-                'product_uom': product.uom_id.id,
+                'uom_id': product.uom_id.id,
                 'location_id': src.id,
                 'location_dest_id': dest.id,
                 'luumos_jtl_overage_review': 'pending',

@@ -28,13 +28,13 @@ class TestReturnToSenderTask(TransactionCase):
         cls.open_stage = env['project.task.type'].create({
             'name': 'Open', 'project_ids': [(6, 0, [cls.project.id])]})
         params = env['ir.config_parameter'].sudo()
-        params.set_param('jtl_ffn_connector_by_luumos.rts_project_id', cls.project.id)
-        params.set_param('jtl_ffn_connector_by_luumos.rts_stage_id', cls.open_stage.id)
+        params.set_str('jtl_ffn_connector_by_luumos.rts_project_id', cls.project.id)
+        params.set_str('jtl_ffn_connector_by_luumos.rts_stage_id', cls.open_stage.id)
         cls.cc_users = env['res.users'].create([{
             'name': 'CC %s RTS' % n, 'login': 'cc_%s_rts' % n,
             'group_ids': [(6, 0, [env.ref('base.group_user').id])],
         } for n in ('a', 'b')])
-        params.set_param('jtl_ffn_connector_by_luumos.rts_user_ids',
+        params.set_str('jtl_ffn_connector_by_luumos.rts_user_ids',
                          ','.join(str(i) for i in cls.cc_users.ids))
         cls.Line = env['luumos.jtl.return.data.queue.line']
         cls.Task = env['project.task']
@@ -106,7 +106,7 @@ class TestReturnToSenderTask(TransactionCase):
         self.assertIn('RET-RTS-3', task.name)
 
     def test_no_project_set_opens_no_task(self):
-        self.env['ir.config_parameter'].sudo().set_param(
+        self.env['ir.config_parameter'].sudo().set_str(
             'jtl_ffn_connector_by_luumos.rts_project_id', '')
         self._delivered_order('AKV-RTS-4')
         data = self._return_data('RET-RTS-4', 'AKV-RTS-4',

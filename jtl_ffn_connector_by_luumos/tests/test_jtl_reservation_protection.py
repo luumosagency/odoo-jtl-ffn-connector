@@ -35,7 +35,7 @@ class TestJtlReservationProtection(TransactionCase):
             'move_ids': [(0, 0, {
                 'product_id': self.product.id,
                 'product_uom_qty': qty,
-                'product_uom': self.product.uom_id.id,
+                'uom_id': self.product.uom_id.id,
                 'location_id': self.stock.id,
                 'location_dest_id': self.dest.id,
             })],

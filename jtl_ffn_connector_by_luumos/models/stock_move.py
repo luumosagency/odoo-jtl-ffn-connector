@@ -262,7 +262,7 @@ class StockMove(models.Model):
                 "%(line)s is not an open purchase order line of %(supplier)s for %(product)s.",
                 line=line.display_name, supplier=supplier.display_name,
                 product=self.product_id.display_name))
-        qty = self.product_uom._compute_quantity(self.quantity, line.product_uom_id)
+        qty = self.uom_id._compute_quantity(self.quantity, line.uom_id)
         order = line.order_id
         pickings_before = order.picking_ids
         self.sudo().write({'purchase_line_id': line.id})

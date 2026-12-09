@@ -1452,6 +1452,23 @@ class JTLReturnDataQueueLine(models.Model):
         )
         return announced, failed_logs
 
+    def _jtl_return_picking_for_claims(self, delivery_order, claims):
+        """Return picking of ``delivery_order`` for the claimed moves only,
+        each with the claimed quantity, refunded on the order, confirmed."""
+        claimed = {}
+        for move, qty, _item in claims:
+            claimed[move.id] = claimed.get(move.id, 0.0) + qty
+        return_picking = delivery_order.sudo()._create_return()
+        for return_move in return_picking.move_ids:
+            qty = claimed.get(return_move.origin_returned_move_id.id)
+            if qty:
+                return_move.write({'product_uom_qty': qty, 'to_refund': True})
+            else:
+                return_move.unlink()
+        return_picking.action_confirm()
+        return_picking.action_assign()
+        return return_picking
+
     def _jtl_create_return_from_delivery(self, delivery_order, claims,
                                          return_data, instance, how, fail):
         """One return picking out of one delivery and the moves the cascade
@@ -1464,20 +1481,7 @@ class JTLReturnDataQueueLine(models.Model):
         failed_logs = self.env['luumos.jtl.log.lines']
         return_id = return_data.get('returnId')
 
-        return_wizard = self.env['stock.return.picking'].sudo().create({
-            'picking_id': delivery_order.id,
-            'product_return_moves': [(0, 0, {
-                'product_id': move.product_id.id,
-                'quantity': qty,
-                'move_id': move.id,
-                'to_refund': True,
-            }) for move, qty, _item in claims],
-        })
-        res_action = return_wizard._create_return()
-        if isinstance(res_action, dict):
-            return_picking = picking_model.browse(res_action.get('res_id'))
-        else:
-            return_picking = res_action
+        return_picking = self._jtl_return_picking_for_claims(delivery_order, claims)
 
         picking_vals = {
             'luumos_jtl_outbound_inbound_id': return_id,
@@ -1548,7 +1552,7 @@ class JTLReturnDataQueueLine(models.Model):
         Stage = self.env['project.task.type'].sudo()
 
         def _id(key):
-            raw = (params.get_param(key) or '').strip()
+            raw = (params.get_str(key) or '').strip()
             return int(raw) if raw.isdigit() else 0
 
         project = Project.browse(_id('jtl_ffn_connector_by_luumos.rts_project_id')).exists()
@@ -1571,7 +1575,7 @@ class JTLReturnDataQueueLine(models.Model):
         return {}
 
     def _jtl_return_to_sender_users(self):
-        raw = (self.env['ir.config_parameter'].sudo().get_param(
+        raw = (self.env['ir.config_parameter'].sudo().get_str(
             'jtl_ffn_connector_by_luumos.rts_user_ids') or '').strip()
         return self.env['res.users'].sudo().browse(
             [int(x) for x in raw.split(',') if x.strip().isdigit()]).exists()
@@ -2119,7 +2123,7 @@ class JTLReturnDataQueueLine(models.Model):
         move_model.create([{
             'product_id': product.id,
             'product_uom_qty': item.get("quantity", 0.0),
-            'product_uom': product.uom_id.id,
+            'uom_id': product.uom_id.id,
             'picking_id': unmatched_return.id,
             'location_id': unmatched_return.location_id.id,
             'location_dest_id': unmatched_return.location_dest_id.id,
@@ -2187,7 +2191,7 @@ class JTLReturnDataQueueLine(models.Model):
         """Returns created or changed after this moment are not imported
         yet. ``jtl_ffn_connector_by_luumos.return_settle_minutes`` (default 10, 0 turns
         the wait off)."""
-        raw = (self.env['ir.config_parameter'].sudo().get_param(
+        raw = (self.env['ir.config_parameter'].sudo().get_str(
             'jtl_ffn_connector_by_luumos.return_settle_minutes') or '').strip()
         minutes = int(raw) if raw.isdigit() else 10
         if not minutes:

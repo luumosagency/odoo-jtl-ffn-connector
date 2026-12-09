@@ -2,7 +2,7 @@
 # Part of jtl_ffn_connector_by_luumos. See LICENSE file for full copyright and licensing details.
 {
     'name': 'JTL Fulfillment Network Connector by Luumos',
-    'version': '19.0.1.0.0',
+    'version': '20.0.1.0.0',
     'category': 'Inventory/Inventory',
     'summary': 'Run your fulfillment through the JTL Fulfillment Network: products, stock, deliveries, receipts and returns',
     'description': """
@@ -22,7 +22,7 @@ Connects Odoo to the JTL Fulfillment Network (JTL FFN) Merchant API.
     'external_dependencies': {'python': ['requests', 'xlsxwriter']},
     'data': [
         'security/security_group.xml',
-        'security/ir.model.access.csv',
+        'security/ir.access.csv',
         'data/jtl_connector_data.xml',
         'data/ir_sequence_data.xml',
         'data/ir_cron_data.xml',

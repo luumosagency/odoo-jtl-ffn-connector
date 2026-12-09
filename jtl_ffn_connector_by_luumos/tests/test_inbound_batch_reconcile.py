@@ -89,7 +89,7 @@ class TestInboundBatchReconcile(TransactionCase):
             'move_ids': [(0, 0, {
                 'product_id': product.id,
                 'product_uom_qty': qty,
-                'product_uom': product.uom_id.id,
+                'uom_id': product.uom_id.id,
                 'location_id': self.supplier_loc.id,
                 'location_dest_id': self.stock_loc.id,
             }) for product, qty in lines],

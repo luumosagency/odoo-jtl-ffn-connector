@@ -1,5 +1,10 @@
 # Changelog
 
+## 20.0.1.0.0 (unreleased)
+
+First public version of the JTL Fulfillment Network Connector by Luumos for
+Odoo 20. Same features as 18.0.1.0.0.
+
 ## 19.0.1.0.0 (unreleased)
 
 First public version of the JTL Fulfillment Network Connector by Luumos for

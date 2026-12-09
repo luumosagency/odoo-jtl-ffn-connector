@@ -67,7 +67,7 @@ class TestJtlInboundQueueRobustness(TransactionCase):
             'move_ids': [(0, 0, {
                 'product_id': products[i].id,
                 'product_uom_qty': qty,
-                'product_uom': products[i].uom_id.id,
+                'uom_id': products[i].uom_id.id,
                 'location_id': self.supplier_loc.id,
                 'location_dest_id': self.stock.id,
             }) for i, qty in enumerate(qtys)],

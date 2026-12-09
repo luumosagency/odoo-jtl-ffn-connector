@@ -89,7 +89,7 @@ class TestOverageReviewAndCutoff(TransactionCase):
             'move_ids': [(0, 0, {
                 'product_id': product.id,
                 'product_uom_qty': qty,
-                'product_uom': product.uom_id.id,
+                'uom_id': product.uom_id.id,
                 'location_id': self.supplier_loc.id,
                 'location_dest_id': self.stock_loc.id,
             }) for product, qty in lines],
@@ -351,13 +351,13 @@ class TestOverageReviewAndCutoff(TransactionCase):
         self.assertFalse(self._warning(po, self._local(18, 30)))
 
     def test_cutoff_time_is_configurable(self):
-        self.env['ir.config_parameter'].sudo().set_param('jtl_ffn_connector_by_luumos.po_cutoff_time', '16:00')
+        self.env['ir.config_parameter'].sudo().set_str('jtl_ffn_connector_by_luumos.po_cutoff_time', '16:00')
         po = self._po([(self.prod_a, 3)], confirm=False)
         warning = self._warning(po, self._local(16, 30))
         self.assertTrue(warning)
         self.assertIn('16:00', warning)
         self.assertFalse(self._warning(po, self._local(15, 59)))
-        self.env['ir.config_parameter'].sudo().set_param('jtl_ffn_connector_by_luumos.po_cutoff_time', 'soon')
+        self.env['ir.config_parameter'].sudo().set_str('jtl_ffn_connector_by_luumos.po_cutoff_time', 'soon')
         self.assertEqual(self.instance._jtl_po_cutoff_time().strftime('%H:%M'), '17:30')
 
     # ---- alert channel ----------------------------------------------------

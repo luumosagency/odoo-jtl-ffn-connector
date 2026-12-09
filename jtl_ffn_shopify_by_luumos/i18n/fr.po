@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-09 11:02+0000\n"
 "PO-Revision-Date: 2026-12-09 11:02+0000\n"
@@ -17,12 +17,20 @@ msgstr ""
 "Generated-By: Babel 2.10.3\n"
 
 #. module: jtl_ffn_shopify_by_luumos
+msgid "Connects the JTL Fulfillment Network connector to Shopify Connector by Luumos: deliveries and returns in step with Shopify"
+msgstr "Relie le connecteur JTL Fulfillment Network au Shopify Connector by Luumos : livraisons et retours en phase avec Shopify"
+
+#. module: jtl_ffn_shopify_by_luumos
 msgid "Display Name"
 msgstr "Nom d'affichage"
 
 #. module: jtl_ffn_shopify_by_luumos
 msgid "ID"
 msgstr "ID"
+
+#. module: jtl_ffn_shopify_by_luumos
+msgid "JTL FFN Connector: Shopify Bridge"
+msgstr "Connecteur JTL FFN : pont Shopify"
 
 #. module: jtl_ffn_shopify_by_luumos
 msgid "JTL Return Data Queue Line"

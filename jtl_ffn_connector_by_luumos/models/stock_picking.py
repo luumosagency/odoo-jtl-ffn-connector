@@ -641,7 +641,7 @@ class StockPicking(models.Model):
             invoices.matched_payment_ids | invoices._get_reconciled_payments()
         ).filtered(
             lambda p: p.payment_type == 'inbound'
-            and p.state in ('in_process', 'paid')
+            and p.state in ('paid', 'reconciled')
         ).sorted(
             key=lambda p: (p.date or fields.Date.today(), p.id), reverse=True)
         journal = payments[:1].journal_id
@@ -996,7 +996,7 @@ class StockPicking(models.Model):
                     attachment = self.env['ir.attachment'].create([{
                         'name': f"{merchant_doc_id}.pdf",
                         'type': 'binary',
-                        'datas': base64.b64encode(pdf_content),
+                        'raw': pdf_content,
                         'mimetype': 'application/pdf',
                         'res_model': 'stock.picking',
                         'res_id': self.id,

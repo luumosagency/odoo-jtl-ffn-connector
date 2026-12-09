@@ -4,7 +4,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 19.0\n"
+"Project-Id-Version: Odoo Server 20.0\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-09 11:02+0000\n"
 "PO-Revision-Date: 2026-12-09 11:02+0000\n"
@@ -14,6 +14,19 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: jtl_ffn_connector_by_luumos
+#: model:ir.module.module,description:base.module_jtl_ffn_connector_by_luumos
+msgid ""
+"\n"
+"Connects Odoo to the JTL Fulfillment Network (JTL FFN) Merchant API.\n"
+"\n"
+"- Products and pictures go to JTL, stock levels come back.\n"
+"- Ready deliveries become JTL outbounds; tracking comes back and the delivery is validated.\n"
+"- Receipts become JTL inbounds, one per receipt or one nightly batch per supplier.\n"
+"- Returns booked at JTL become return pickings and credit notes in Odoo.\n"
+"- Every call is logged; failed jobs retry from a queue.\n"
+msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
@@ -278,6 +291,18 @@ msgstr ""
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_return_data_queue__activity_exception_decoration
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_stock_data_queue__activity_exception_decoration
 msgid "Activity Exception Decoration"
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_connector__activity_plans_ids
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_inbound_batch__activity_plans_ids
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_inbound_data_queue__activity_plans_ids
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_log_lines__activity_plans_ids
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_outbound_data_queue__activity_plans_ids
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_product_data_queue__activity_plans_ids
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_return_data_queue__activity_plans_ids
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_stock_data_queue__activity_plans_ids
+msgid "Activity Plans"
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
@@ -855,6 +880,11 @@ msgid "Delete Queue"
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
+#: model:ir.model,name:jtl_ffn_connector_by_luumos.model_delivery_carrier
+msgid "Delivery Method"
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_inbound_data_queue_line__jtl_delivery_id
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_outbound_data_queue_line__jtl_delivery_id
 msgid "Delivery Order"
@@ -1145,18 +1175,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_return_data_queue__message_partner_ids
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_stock_data_queue__message_partner_ids
 msgid "Followers (Partners)"
-msgstr ""
-
-#. module: jtl_ffn_connector_by_luumos
-#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_connector__activity_type_icon
-#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_inbound_batch__activity_type_icon
-#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_inbound_data_queue__activity_type_icon
-#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_log_lines__activity_type_icon
-#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_outbound_data_queue__activity_type_icon
-#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_product_data_queue__activity_type_icon
-#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_return_data_queue__activity_type_icon
-#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_stock_data_queue__activity_type_icon
-msgid "Font awesome icon e.g. fa-tasks"
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
@@ -1653,6 +1671,11 @@ msgstr ""
 #. module: jtl_ffn_connector_by_luumos
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_stock_move__luumos_jtl_sent_rate
 msgid "JTL FX Rate"
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
+#: model:ir.module.module,shortdesc:base.module_jtl_ffn_connector_by_luumos
+msgid "JTL Fulfillment Network Connector by Luumos"
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
@@ -2471,6 +2494,18 @@ msgid ""
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
+#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_connector__activity_type_icon
+#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_inbound_batch__activity_type_icon
+#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_inbound_data_queue__activity_type_icon
+#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_log_lines__activity_type_icon
+#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_outbound_data_queue__activity_type_icon
+#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_product_data_queue__activity_type_icon
+#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_return_data_queue__activity_type_icon
+#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_stock_data_queue__activity_type_icon
+msgid "Material Symbols icon e.g. checklist"
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
 #: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_connector__jtl_stock_reconcile_batch_size
 msgid ""
 "Max drift+stale SKUs corrected per action_reconcile_stock_apply run. Bounds "
@@ -2641,6 +2676,11 @@ msgid ""
 "Nightly per-supplier JTL batch this picking was included in under the "
 "aggregated inbound handling mode. Blank for pickings handled via the legacy "
 "1:1 flow."
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
+#: model:res.groups.privilege,placeholder:jtl_ffn_connector_by_luumos.res_groups_privilege_luumos_jtl
+msgid "No"
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
@@ -3577,6 +3617,13 @@ msgid ""
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
+#: model:ir.module.module,summary:base.module_jtl_ffn_connector_by_luumos
+msgid ""
+"Run your fulfillment through the JTL Fulfillment Network: products, stock, "
+"deliveries, receipts and returns"
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_inbound_data_queue_line__jtl_sku
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_log_lines__default_code
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_outbound_data_queue_line__jtl_sku
@@ -3729,11 +3776,6 @@ msgstr ""
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_connector__luumos_jtl_shipping_method_id
 #: model:ir.model.fields.selection,name:jtl_ffn_connector_by_luumos.selection__luumos_jtl_log_lines__jtl_sync_type__shipping
 msgid "Shipping Method"
-msgstr ""
-
-#. module: jtl_ffn_connector_by_luumos
-#: model:ir.model,name:jtl_ffn_connector_by_luumos.model_delivery_carrier
-msgid "Shipping Methods"
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
@@ -4327,30 +4369,6 @@ msgstr ""
 #. module: jtl_ffn_connector_by_luumos
 #: model:ir.model.fields.selection,name:jtl_ffn_connector_by_luumos.selection__luumos_jtl_log_lines__jtl_sync_type__warehouse
 msgid "Warehouse Sync"
-msgstr ""
-
-#. module: jtl_ffn_connector_by_luumos
-#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_connector__website_message_ids
-#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_inbound_batch__website_message_ids
-#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_inbound_data_queue__website_message_ids
-#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_log_lines__website_message_ids
-#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_outbound_data_queue__website_message_ids
-#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_product_data_queue__website_message_ids
-#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_return_data_queue__website_message_ids
-#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_stock_data_queue__website_message_ids
-msgid "Website Messages"
-msgstr ""
-
-#. module: jtl_ffn_connector_by_luumos
-#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_connector__website_message_ids
-#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_inbound_batch__website_message_ids
-#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_inbound_data_queue__website_message_ids
-#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_log_lines__website_message_ids
-#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_outbound_data_queue__website_message_ids
-#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_product_data_queue__website_message_ids
-#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_return_data_queue__website_message_ids
-#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_luumos_jtl_stock_data_queue__website_message_ids
-msgid "Website communication history"
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos

@@ -14,7 +14,7 @@ class JtlOverageAttachWizard(models.TransientModel):
     product_id = fields.Many2one(related='move_id.product_id')
     supplier_id = fields.Many2one(related='move_id.luumos_jtl_overage_supplier_id')
     quantity = fields.Float(related='move_id.quantity', string='Over-received')
-    product_uom_id = fields.Many2one(related='move_id.product_uom')
+    product_uom_id = fields.Many2one(related='move_id.uom_id')
     batch_id = fields.Many2one(related='move_id.luumos_jtl_overage_batch_id')
     candidate_line_ids = fields.Many2many(
         'purchase.order.line', compute='_compute_candidate_line_ids')
