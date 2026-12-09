@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Manual Operation wizard on the JTL instance -->
+    <record id="view_jtl_manual_operation_wizard_form" model="ir.ui.view">
+        <field name="name">luumos.jtl.manual.operation.wizard.form</field>
+        <field name="model">luumos.jtl.manual.operation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="JTL Manual Operation">
+                <group>
+                    <field name="jtl_instance_id" options="{'no_create': True}"/>
+                    <group>
+                        <field name="operation"/>
+                    </group>
+                    <group>
+                        <field name="direction" readonly="operation == 'stock'"/>
+                    </group>
+                </group>
+                <div invisible="direction != 'import'">
+                    <separator string="IDs"/>
+                    <field name="external_ids" nolabel="1"
+                           placeholder="One per line, e.g.&#10;AKV000EXAMPLE00&#10;WH/OUT/00012&#10;SKU-1234"/>
+                    <p class="text-muted">
+                        Return: JTL returnId or merchantReturnNumber. Outbound / Inbound: JTL id or the
+                        Odoo transfer name. Stock / Product: jfsku or the Odoo internal reference.
+                    </p>
+                </div>
+                <div invisible="direction != 'export' or operation == 'product'">
+                    <separator string="Transfers"/>
+                    <field name="picking_ids" nolabel="1" widget="many2many_tags"
+                           options="{'no_create': True}"/>
+                </div>
+                <div invisible="direction != 'export' or operation != 'product'">
+                    <separator string="Products"/>
+                    <field name="product_ids" nolabel="1" widget="many2many_tags"
+                           options="{'no_create': True}"/>
+                </div>
+                <div invisible="not result_summary">
+                    <separator string="Result"/>
+                    <field name="result_summary" nolabel="1"/>
+                </div>
+                <footer>
+                    <button name="action_execute" string="Run" type="object" class="btn-primary"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_jtl_manual_operation_wizard" model="ir.actions.act_window">
+        <field name="name">JTL Manual Operation</field>
+        <field name="res_model">luumos.jtl.manual.operation.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_jtl_instance_id': active_id}</field>
+    </record>
+</odoo>

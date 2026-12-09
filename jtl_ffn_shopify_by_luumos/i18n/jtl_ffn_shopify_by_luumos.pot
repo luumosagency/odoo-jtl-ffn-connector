@@ -1,0 +1,48 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* jtl_ffn_shopify_by_luumos
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:01+0000\n"
+"PO-Revision-Date: 2026-12-09 11:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: jtl_ffn_shopify_by_luumos
+#: model:ir.model,name:jtl_ffn_shopify_by_luumos.model_luumos_jtl_return_data_queue_line
+msgid "JTL Return Data Queue Line"
+msgstr ""
+
+#. module: jtl_ffn_shopify_by_luumos
+#: model:ir.model,name:jtl_ffn_shopify_by_luumos.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: jtl_ffn_shopify_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_shopify_by_luumos/models/stock_picking.py:0
+msgid "Replacement: %(reason)s"
+msgstr ""
+
+#. module: jtl_ffn_shopify_by_luumos
+#: model:ir.model,name:jtl_ffn_shopify_by_luumos.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: jtl_ffn_shopify_by_luumos
+#: model:ir.model,name:jtl_ffn_shopify_by_luumos.model_sale_order_line
+msgid "Sales Order Line"
+msgstr ""
+
+#. module: jtl_ffn_shopify_by_luumos
+#: model:ir.model,name:jtl_ffn_shopify_by_luumos.model_stock_picking
+msgid "Transfer"
+msgstr ""
+

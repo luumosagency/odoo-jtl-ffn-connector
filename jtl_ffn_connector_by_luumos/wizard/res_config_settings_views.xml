@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Res config settings view inherit -->
+    <record id="view_jtl_ffn_config_settings" model="ir.ui.view">
+        <field name="name">JTL FFN Settings</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="100"/>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="JTL FFN" string="JTL FFN" name="jtl_ffn_connector_by_luumos" groups="jtl_ffn_connector_by_luumos.group_jtl_ffn_admin">
+                    <block title="Auto Delete Configuration" name="jtl_auto_deletion_conf">
+                        <setting string="Auto Delete Queue" id="jtl_auto_dlt_queue"
+                                 help="If enabled, the queues will be auto deleted based on the number of days given">
+                            <field name="luumos_jtl_is_queue_delete"/>
+                            <div class="content-group" invisible="not luumos_jtl_is_queue_delete">
+                                <div class="row mt16">
+                                    <label for="luumos_jtl_product_queue_dlt" class="col-lg-6 o_light_label"/>
+                                    <field name="luumos_jtl_product_queue_dlt"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="luumos_jtl_stock_queue_dlt" class="col-lg-6 o_light_label"/>
+                                    <field name="luumos_jtl_stock_queue_dlt"/>
+                                </div>
+                                <div class="row mt16">
+                                     <label for="luumos_jtl_outbound_queue_dlt" class="col-lg-6 o_light_label"/>
+                                     <field name="luumos_jtl_outbound_queue_dlt"/>
+                                 </div>
+                                <div class="row mt16">
+                                     <label for="luumos_jtl_inbound_queue_dlt" class="col-lg-6 o_light_label"/>
+                                     <field name="luumos_jtl_inbound_queue_dlt"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting string="Auto Delete Logs" id="jtl_auto_dlt_log"
+                                 help="If enabled, the logs will be auto deleted based on the number of days given">
+                            <field name="luumos_jtl_is_logs_delete"/>
+                            <div class="content-group" invisible="not luumos_jtl_is_logs_delete">
+                                <div class="row mt16">
+                                    <label for="luumos_jtl_logs_dlt" class="col-lg-6 o_light_label"/>
+                                    <field name="luumos_jtl_logs_dlt"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="luumos_jtl_execution_log_dlt" class="col-lg-6 o_light_label"/>
+                                    <field name="luumos_jtl_execution_log_dlt"/>
+                                </div>
+                            </div>
+                        </setting>
+                   </block>
+                    <block title="Nightly Inbound" name="jtl_nightly_inbound_conf">
+                        <setting string="Purchase Order Cutoff" id="jtl_po_cutoff"
+                                 help="Purchase orders of aggregated-nightly suppliers confirmed after this local time (instance time zone) show a soft warning: they will not reach JTL tonight.">
+                            <field name="luumos_jtl_po_cutoff_time" placeholder="17:30"/>
+                        </setting>
+                    </block>
+                    <block title="Return to Sender" name="jtl_rts_conf">
+                        <setting string="Return to Sender Task" id="jtl_rts_task"
+                                 help="A JTL return booked as Return to sender (the carrier could not deliver it) opens one task in this project, tagged returntosender. No project: no task. No stage: the project's first open stage.">
+                            <field name="luumos_jtl_rts_project_id"/>
+                            <field name="luumos_jtl_rts_stage_id"
+                                   domain="[('project_ids', 'in', luumos_jtl_rts_project_id)]"
+                                   invisible="not luumos_jtl_rts_project_id"/>
+                            <field name="luumos_jtl_rts_user_ids" widget="many2many_tags"
+                                   placeholder="Assignees"/>
+                        </setting>
+                    </block>
+                    <block title="Discuss Alerts" name="jtl_discuss_alerts_conf">
+                        <setting string="Discuss Alert Recipients" id="jtl_discuss_alert_users"
+                                 help="Users subscribed to the JTL FFN Watcher channel will be notified via Discuss on sync failures.">
+                            <field name="luumos_jtl_discuss_alert_user_ids" widget="many2many_tags"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+    <!-- Window action -->
+    <record id="action_jtl_ffn_config_settings" model="ir.actions.act_window">
+        <field name="name">JTL FFN</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_jtl_ffn_config_settings"/>
+        <field name="target">inline</field>
+        <field name="context">{'module' : 'jtl_ffn_connector_by_luumos'}</field>
+    </record>
+    <!-- Menu items -->
+    <menuitem id="jtl_config_menu" name="Configuration"
+              parent="jtl_ffn_connector_menu_root"
+              sequence="80"/>
+
+    <record id="action_jtl_crons" model="ir.actions.act_window">
+        <field name="name">Scheduled Actions</field>
+        <field name="res_model">ir.cron</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('name', 'ilike', 'jtl')]</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <menuitem id="jtl_config_crons_menu" name="Crons"
+              parent="jtl_config_menu"
+              action="action_jtl_crons"
+              sequence="1"/>
+
+    <menuitem id="jtl_config_settings_menu" name="Settings"
+              parent="jtl_config_menu"
+              action="action_jtl_ffn_config_settings"
+              sequence="99"/>
+</odoo>

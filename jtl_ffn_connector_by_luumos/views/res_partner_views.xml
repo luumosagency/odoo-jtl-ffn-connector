@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_partner_form_inherit_jtl_inbound_handling" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.jtl.inbound.handling</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='sales_purchases']//group[@name='sale']" position="after">
+                <group name="jtl_ffn" string="JTL FFN">
+                    <field name="luumos_jtl_inbound_handling"
+                           placeholder="Inherit from JTL connector default"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

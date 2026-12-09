@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- List View -->
+    <record id="jtl_outbound_data_queue_view_list" model="ir.ui.view">
+        <field name="name">luumos.jtl.outbound.data.queue.view.list</field>
+        <field name="model">luumos.jtl.outbound.data.queue</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="jtl_instance_id"/>
+                <field name="sync_type"/>
+                <field name="state" widget="badge" decoration-success="state == 'completed'"
+                       decoration-info="state == 'draft'" decoration-warning="state == 'partially_completed'"
+                       decoration-danger="state == 'failed'"/>
+                <field name="activity_ids" widget="list_activity"/>
+            </list>
+        </field>
+    </record>
+    <!-- Form view -->
+    <record id="jtl_outbound_data_queue_view_form" model="ir.ui.view">
+        <field name="name">luumos.jtl.outbound.data.queue.view.form</field>
+        <field name="model">luumos.jtl.outbound.data.queue</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar"/>
+                    <button name="action_process_queue_manually" string="Process Queue Manually"
+                            type="object" class="oe_highlight" invisible="state == 'completed'"/>
+                    <button name="action_set_to_complete" string="Set To Complete"
+                            type="object" class="oe_highlight" invisible="state == 'completed'"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button id="total_record_count" class="oe_stat_button" disabled="1" icon="fa-database">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="total_record_count" readonly="1"/>
+                                </span>
+                                <span class="o_stat_text">Records</span>
+                            </div>
+                        </button>
+                        <button id="draft_state_count" class="oe_stat_button" disabled="1" icon="fa-info">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="draft_state_count" readonly="1"/>
+                                </span>
+                                <span class="o_stat_text">Draft</span>
+                            </div>
+                        </button>
+                        <button id="fail_state_count" class="oe_stat_button" disabled="1" icon="fa-times">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="fail_state_count" readonly="1"/>
+                                </span>
+                                <span class="o_stat_text">Failed</span>
+                            </div>
+                        </button>
+                        <button id="done_state_count" class="oe_stat_button" disabled="1" icon="fa-check">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="done_state_count" readonly="1"/>
+                                </span>
+                                <span class="o_stat_text">Done</span>
+                            </div>
+                        </button>
+                        <button id="cancel_state_count" class="oe_stat_button" disabled="1" icon="fa-ban">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="cancel_state_count" readonly="1"/>
+                                </span>
+                                <span class="o_stat_text">Cancelled</span>
+                            </div>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" text="Processed" invisible="state  != 'completed'"/>
+                    <div>
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="jtl_instance_id" readonly="1"/>
+                            <field name="create_date"/>
+                        </group>
+                        <group>
+                            <field name="sync_type" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Queue Lines">
+                            <field name="jtl_outbound_queue_line_ids">
+                                <list create="0" readonly="1" decoration-danger="state=='failed'"
+                                      decoration-success="state=='done'" decoration-info="state=='draft'">
+                                    <field name="create_date"/>
+                                    <field name="jtl_delivery_id"/>
+                                    <field name="jtl_sku"/>
+                                    <field name="write_date"/>
+                                    <field name="state"/>
+                                </list>
+                                <form>
+                                    <sheet>
+                                        <group>
+                                            <group>
+                                                <field name="jtl_instance_id" readonly="1"/>
+                                                <field name="jtl_outbound_queue_id" readonly="1"/>
+                                                <field name="jtl_delivery_id" readonly="1"/>
+                                            </group>
+                                            <group>
+                                                <field name="write_date" readonly="1"/>
+                                                <field name="jtl_sku" readonly="1"/>
+                                                <field name="state" readonly="1"/>
+                                            </group>
+                                        </group>
+                                        <notebook>
+                                            <page string="Data">
+                                                <field name="jtl_outbound_data" readonly="1"/>
+                                            </page>
+                                        </notebook>
+                                    </sheet>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Log Lines">
+                            <field name="jtl_log_lines_ids">
+                                <list create="0" readonly="1">
+                                    <field name="create_date"/>
+                                    <field name="reference"/>
+                                    <field name="jtl_outbound_data_queue_line_id"/>
+                                    <field name="message"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <!-- Search view -->
+    <record id="jtl_outbound_data_queue_view_search" model="ir.ui.view">
+        <field name="name">luumos.jtl.outbound.data.queue.view.search</field>
+        <field name="model">luumos.jtl.outbound.data.queue</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="state"/>
+                <filter string="Manual Syncs" domain="[('sync_type', '=', 'manual')]" name="sync_manual"/>
+                <filter string="Scheduled Syncs" domain="[('sync_type', '=', 'cron')]" name="sync_cron"/>
+                <separator/>
+                <filter string="Draft" domain="[('state', '=', 'draft')]" name="all_draft"/>
+                <filter string="Partially Completed" domain="[('state', '=', 'partially_completed')]" name="partially_completed"/>
+                <filter string="Completed" domain="[('state', '=', 'completed')]" name="all_done"/>
+                <filter string="Failed" name="all_failed" domain="[('state', '=', 'failed')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="State" name="state" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <!-- Window action -->
+    <record id="jtl_outbound_data_queue_action" model="ir.actions.act_window">
+        <field name="name">Outbound Data Queue</field>
+        <field name="res_model">luumos.jtl.outbound.data.queue</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'create': False, 'search_default_all_draft': 1,
+            'search_default_partially_completed': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No Outbound Queues
+            </p>
+        </field>
+    </record>
+    <!-- Server Actions -->
+    <record id="action_sync_outbound_queue_manual" model="ir.actions.server">
+        <field name="name">JTL: Process Queue</field>
+        <field name="model_id" ref="jtl_ffn_connector_by_luumos.model_luumos_jtl_outbound_data_queue"/>
+        <field name="binding_model_id" ref="jtl_ffn_connector_by_luumos.model_luumos_jtl_outbound_data_queue"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+            records.action_process_queue_manually()
+        </field>
+    </record>
+    <record id="action_set_outbound_queue_complete" model="ir.actions.server">
+        <field name="name">JTL: Set To Complete</field>
+        <field name="model_id" ref="jtl_ffn_connector_by_luumos.model_luumos_jtl_outbound_data_queue"/>
+        <field name="binding_model_id" ref="jtl_ffn_connector_by_luumos.model_luumos_jtl_outbound_data_queue"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+            records.action_set_to_complete()
+        </field>
+    </record>
+    <!-- Menu items -->
+    <menuitem id="jtl_outbound_queue_menu" name="Outbound Queue"
+              parent="jtl_queues_menu"
+              action="jtl_outbound_data_queue_action"
+              sequence="2"/>
+</odoo>

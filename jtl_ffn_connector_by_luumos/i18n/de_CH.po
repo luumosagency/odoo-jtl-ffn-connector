@@ -1,0 +1,69 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * jtl_ffn_connector_by_luumos
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-09 11:01+0000\n"
+"PO-Revision-Date: 2026-12-09 11:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: de_CH\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.10.3\n"
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_return_data_queue.py:0
+#, python-format
+msgid "<p>JTL return <b>%(ref)s</b> arrived at the fulfiller for order <b>%(order)s</b>, which was paid outside Odoo.</p><ul>%(items)s</ul><p>Gross amount of the returned lines: <b>%(amount)s %(currency)s</b>. Return: %(picking)s.</p><p>Refund the customer where they paid and let them know.</p>"
+msgstr "<p>JTL-Retoure <b>%(ref)s</b> ist beim Fulfiller für den Auftrag <b>%(order)s</b> eingetroffen, der ausserhalb von Odoo bezahlt wurde.</p><ul>%(items)s</ul><p>Bruttobetrag der retournierten Positionen: <b>%(amount)s %(currency)s</b>. Retoure: %(picking)s.</p><p>Erstatten Sie dem Kunden den Betrag dort, wo er bezahlt hat, und informieren Sie ihn.</p>"
+
+#. module: jtl_ffn_connector_by_luumos
+msgid "Close"
+msgstr "Schliessen"
+
+#. module: jtl_ffn_connector_by_luumos
+msgid "Comma-separated list of stock.picking.luumos_jtl_shipping_status values that mean JTL already holds the units. A SKU is only bucketed as `pending_inbound` when its open picking (see the exclude picking types above, heading to jtl_stock_location_id) carries one of these statuses. Pickings JTL is still expecting (e.g. `Pending`) no longer hide real drift. Matching is case-insensitive. Empty = no status check (the broader 18.0.1.7.4 behaviour)."
+msgstr "Kommagetrennte Liste von Werten für stock.picking.luumos_jtl_shipping_status, die bedeuten, dass JTL die Einheiten bereits hält. Eine SKU wird nur dann als `pending_inbound` eingeordnet, wenn ihr offener Transfer (siehe die oben ausgeschlossenen Vorgangstypen, mit Ziel jtl_stock_location_id) einen dieser Status hat. Transfers, die JTL noch erwartet (z. B. `Pending`), verdecken so keine echte Abweichung mehr. Gross-/Kleinschreibung wird ignoriert. Leer = keine Statusprüfung (das umfassendere Verhalten von 18.0.1.7.4)."
+
+#. module: jtl_ffn_connector_by_luumos
+msgid "Gets the To-Do activity on the sale order when an imported JTL return belongs to an order paid outside Odoo (a marketplace order, for example): the refund has to be done there and the customer informed. Empty = the user running the import."
+msgstr "Erhält die To-Do-Aktivität am Verkaufsauftrag, wenn eine importierte JTL-Retoure zu einem ausserhalb von Odoo bezahlten Auftrag gehört (z. B. einem Marktplatzauftrag): Die Erstattung muss dort erfolgen und der Kunde informiert werden. Leer = der Benutzer, der den Import ausführt."
+
+#. module: jtl_ffn_connector_by_luumos
+msgid "Journal the refund of a return on an order paid outside Odoo is registered on when the order's invoice carries no reconciled payment to take the journal from. Normally empty: the refund goes out on the journal the invoice was paid on. With neither, the credit note is left open and a note is logged on the sale order."
+msgstr "Journal, in dem die Rückerstattung einer Retoure zu einem ausserhalb von Odoo bezahlten Auftrag erfasst wird, wenn die Rechnung des Auftrags keine abgestimmte Zahlung enthält, aus der das Journal übernommen werden kann. Normalerweise leer: Die Rückerstattung erfolgt über das Journal, mit dem die Rechnung bezahlt wurde. Fehlt beides, bleibt die Gutschrift offen und im Verkaufsauftrag wird eine Notiz protokolliert."
+
+#. module: jtl_ffn_connector_by_luumos
+msgid "Local time (see Time Zone) after which the nightly per-supplier inbound batch writer runs, once per calendar day (the cron ticks every 30 minutes and waits for this time). Fulfillers usually close their side in the evening, hence the 21:00 default."
+msgstr "Lokale Uhrzeit (siehe Zeitzone), ab der der nächtliche Schreiblauf für Inbound-Sammelanmeldungen pro Lieferant einmal pro Kalendertag läuft (der Cron läuft alle 30 Minuten und wartet auf diese Uhrzeit). Fulfiller schliessen ihre Seite meist am Abend ab, daher der Standardwert 21:00."
+
+#. module: jtl_ffn_connector_by_luumos
+msgid "Max drift+stale SKUs corrected per action_reconcile_stock_apply run. Bounds writes per tick; larger drift sets carry over to the next run."
+msgstr "Maximale Anzahl SKUs mit Abweichung oder veraltetem Bestand, die pro Lauf von action_reconcile_stock_apply korrigiert werden. Begrenzt die Schreibvorgänge pro Durchlauf; grössere Mengen werden in den nächsten Lauf übernommen."
+
+#. module: jtl_ffn_connector_by_luumos
+msgid "Max products refreshed per action_sweep_stale_stock run. Bounds API load per tick; larger candidate sets carry over to the next run."
+msgstr "Maximale Anzahl Produkte, die pro Lauf von action_sweep_stale_stock aktualisiert werden. Begrenzt die API-Last pro Durchlauf; grössere Kandidatenmengen werden in den nächsten Lauf übernommen."
+
+#. module: jtl_ffn_connector_by_luumos
+msgid "Paid-Outside-Odoo Return Assignee"
+msgstr "Zuständig für ausserhalb von Odoo bezahlte Retouren"
+
+#. module: jtl_ffn_connector_by_luumos
+msgid "Reconcile: Exclude Pending Inbound Picking Types"
+msgstr "Abgleich: Vorgangstypen für ausstehende Inbounds ausschliessen"
+
+#. module: jtl_ffn_connector_by_luumos
+msgid "Stock Reconcile Batch Size"
+msgstr "Batchgrösse Bestandsabgleich"
+
+#. module: jtl_ffn_connector_by_luumos
+msgid "Stock Staleness Batch Size"
+msgstr "Batchgrösse Veraltungs-Prüflauf"
+

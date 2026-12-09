@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+        <!-- Product queue sequence -->
+        <record id="ir_sequence_jtl_product_queue" model="ir.sequence">
+            <field name="name">JTL Product Queue Sequence</field>
+            <field name="code">jtl.product.queue.seq</field>
+            <field name="prefix">JTLP</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <!-- Stock queue sequence -->
+        <record id="ir_sequence_jtl_stock_queue" model="ir.sequence">
+            <field name="name">JTL Stock Queue Sequence</field>
+            <field name="code">jtl.stock.queue.seq</field>
+            <field name="prefix">JTLS</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <!-- Outbound queue sequence -->
+        <record id="ir_sequence_jtl_outbound_queue" model="ir.sequence">
+            <field name="name">JTL Outbound Queue Sequence</field>
+            <field name="code">jtl.outbound.queue.seq</field>
+            <field name="prefix">JTLO</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <!-- inbound queue sequence -->
+        <record id="ir_sequence_jtl_inbound_queue" model="ir.sequence">
+            <field name="name">JTL Inbound Queue Sequence</field>
+            <field name="code">jtl.inbound.queue.seq</field>
+            <field name="prefix">JTLI</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <!-- Return queue sequence -->
+        <record id="ir_sequence_jtl_return_queue" model="ir.sequence">
+            <field name="name">JTL Return Queue Sequence</field>
+            <field name="code">jtl.return.queue.seq</field>
+            <field name="prefix">JTLR</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

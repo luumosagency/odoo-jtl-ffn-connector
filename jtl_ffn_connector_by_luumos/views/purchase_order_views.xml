@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Fulfiller cutoff soft warning, never a block -->
+    <record id="view_purchase_order_form_jtl_cutoff" model="ir.ui.view">
+        <field name="name">purchase.order.form.jtl.cutoff</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning mb-0" role="alert" invisible="not luumos_jtl_cutoff_warning">
+                    <i class="fa fa-clock-o me-1" title="JTL cutoff"/>
+                    <field name="luumos_jtl_cutoff_warning" readonly="1" nolabel="1" class="o_inline"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

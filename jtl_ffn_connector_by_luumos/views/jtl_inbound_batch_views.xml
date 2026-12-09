@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_jtl_inbound_batch_list" model="ir.ui.view">
+        <field name="name">luumos.jtl.inbound.batch.list</field>
+        <field name="model">luumos.jtl.inbound.batch</field>
+        <field name="arch" type="xml">
+            <list string="JTL Inbound Batches" default_order="night_date desc, supplier_id">
+                <field name="night_date"/>
+                <field name="supplier_id"/>
+                <field name="merchant_inbound_number"/>
+                <field name="jtl_inbound_id"/>
+                <field name="jtl_status"/>
+                <field name="jtl_instance_id"/>
+                <field name="picking_count"/>
+                <field name="reconciled" widget="boolean_toggle" readonly="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_jtl_inbound_batch_form" model="ir.ui.view">
+        <field name="name">luumos.jtl.inbound.batch.form</field>
+        <field name="model">luumos.jtl.inbound.batch</field>
+        <field name="arch" type="xml">
+            <form string="JTL Inbound Batch">
+                <header>
+                    <button name="action_reconcile_from_jtl" type="object" string="Reconcile from JTL"
+                            class="btn-primary" invisible="reconciled or not jtl_inbound_id"
+                            confirm="Reads the inbound back from JTL and, if JTL has receipted or closed it, validates the batch pickings with the received quantities, returns backorders to the nightly pool and books any overage. Continue?"/>
+                    <button name="action_refresh_jtl_status" type="object" string="Refresh JTL Status"
+                            class="btn-secondary" invisible="not jtl_inbound_id"/>
+                    <field name="reconciled" widget="boolean_toggle" readonly="1"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_pickings" type="object"
+                                class="oe_stat_button" icon="fa-truck">
+                            <field name="picking_count" widget="statinfo" string="Pickings"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="merchant_inbound_number"/>
+                        <h1><field name="merchant_inbound_number" placeholder="e.g. SUP123-20260902"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="supplier_id"/>
+                            <field name="night_date"/>
+                        </group>
+                        <group>
+                            <field name="jtl_instance_id"/>
+                            <field name="jtl_inbound_id" readonly="1"/>
+                            <field name="jtl_status" readonly="1"/>
+                            <field name="jtl_status_date" readonly="1"/>
+                            <field name="reconciled_date" readonly="1" invisible="not reconciled"/>
+                            <field name="overage_picking_id" readonly="1" invisible="not overage_picking_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Pickings" name="pickings">
+                            <field name="picking_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="origin"/>
+                                    <field name="scheduled_date"/>
+                                    <field name="state"/>
+                                    <field name="luumos_jtl_sync_process"/>
+                                    <field name="luumos_jtl_shipping_status"/>
+                                    <field name="luumos_jtl_inbound_overage"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_jtl_inbound_batch_search" model="ir.ui.view">
+        <field name="name">luumos.jtl.inbound.batch.search</field>
+        <field name="model">luumos.jtl.inbound.batch</field>
+        <field name="arch" type="xml">
+            <search string="JTL Inbound Batches">
+                <field name="merchant_inbound_number"/>
+                <field name="supplier_id"/>
+                <field name="jtl_inbound_id"/>
+                <filter string="Reconciled" name="reconciled" domain="[('reconciled','=',True)]"/>
+                <filter string="Open" name="open" domain="[('reconciled','=',False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Supplier" name="group_supplier" context="{'group_by': 'supplier_id'}"/>
+                    <filter string="Night Date" name="group_night_date" context="{'group_by': 'night_date'}"/>
+                    <filter string="JTL Instance" name="group_instance" context="{'group_by': 'jtl_instance_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_jtl_inbound_batch" model="ir.actions.act_window">
+        <field name="name">JTL Inbound Batches</field>
+        <field name="res_model">luumos.jtl.inbound.batch</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_jtl_inbound_batch_search"/>
+        <field name="context">{'search_default_open': 1, 'search_default_group_supplier': 1}</field>
+    </record>
+
+    <menuitem id="jtl_inbound_batch_menu" name="Inbound Batches"
+              parent="jtl_queues_menu"
+              action="action_jtl_inbound_batch"
+              sequence="45"/>
+</odoo>

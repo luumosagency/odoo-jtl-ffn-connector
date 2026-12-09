@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Inherited Form View -->
+    <record id="product_normal_form_view" model="ir.ui.view">
+        <field name="name">product.product.view.form.inherit.jtl.ffn.connector</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_normal_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_jtl_ffn_product_redirect" type="object"
+                        class="oe_stat_button" icon="fa-truck"
+                        string="JTL"
+                        invisible="not luumos_jtl_sync and not luumos_jtl_external_id">
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="luumos_jtl_sync" string="JTL">
+                    <group>
+                        <group>
+                            <field name="luumos_jtl_sync" readonly="1"/>
+                            <field name="luumos_jtl_external_id" readonly="1"/>
+                            <field name="luumos_jtl_initial_sync" readonly="1"/>
+                            <field name="luumos_jtl_last_sync_date" readonly="1"/>
+                            <field name="luumos_jtl_auto_product_sync"/>
+                        </group>
+                        <group string="Stock">
+                            <field name="luumos_jtl_last_stock_sync_date" readonly="1"/>
+                            <field name="luumos_jtl_last_scrap_stock_update" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="product_product_list_view_jtl" model="ir.ui.view">
+        <field name="name">product.product.view.list.jtl</field>
+        <field name="model">product.product</field>
+        <field name="arch" type="xml">
+            <list>
+                <header>
+                    <button name="action_toggle_jtl_auto_sync" type="object" string="Update JTL Auto Sync"/>
+                    <button name="action_sync_jtl_stock_by_count" type="object" string="Sync JTL Stock"/>
+                </header>
+                <field name="luumos_jtl_auto_product_sync"/>
+                <field name="luumos_jtl_external_id"/>
+                <field name="default_code"/>
+                <field name="barcode"/>
+                <field name="display_name"/>
+                <field name="luumos_jtl_last_stock_sync_date"/>
+                <field name="incoming_qty"/>
+                <field name="qty_available"/>
+                <field name="outgoing_qty"/>
+                <field name="virtual_available"/>
+            </list>
+        </field>
+    </record>
+    <!-- Window action -->
+    <record id="jtl_product_product_action" model="ir.actions.act_window">
+        <field name="name">Products</field>
+        <field name="res_model">product.product</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="product_product_list_view_jtl"/>
+        <field name="context">{'create': False}</field>
+        <field name="domain">[('luumos_jtl_sync','=',1)]</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No JTL Products
+            </p>
+        </field>
+    </record>
+    <!-- Menu items -->
+    <menuitem id="jtl_products_menu" name="Products"
+              parent="jtl_ffn_connector_menu_root"
+              action="jtl_product_product_action"
+              sequence="15"/>
+    <!-- Server Actions -->
+    <record id="action_manual_sync_to_jtl" model="ir.actions.server">
+        <field name="name">JTL: Sync Product</field>
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="binding_model_id" ref="product.model_product_product"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_sync_to_jtl()
+        </field>
+    </record>
+    <record id="action_manual_sync_stock_to_jtl" model="ir.actions.server">
+        <field name="name">JTL: Fetch Stock</field>
+        <field name="model_id" ref="product.model_product_product"/>
+        <field name="binding_model_id" ref="product.model_product_product"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_sync_stock_jtl()
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+        <record model="luumos.jtl.connector" id="jtl_connector_instance">
+            <field name="name">Instance Name</field>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Attach an over-received JTL line to a purchase order -->
+    <record id="view_jtl_overage_attach_wizard_form" model="ir.ui.view">
+        <field name="name">luumos.jtl.overage.attach.wizard.form</field>
+        <field name="model">luumos.jtl.overage.attach.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Attach Overage to Purchase Order">
+                <group>
+                    <group string="Over-received at JTL">
+                        <field name="move_id" invisible="1"/>
+                        <field name="candidate_line_ids" invisible="1"/>
+                        <field name="supplier_id"/>
+                        <field name="product_id"/>
+                        <label for="quantity"/>
+                        <div class="o_row">
+                            <field name="quantity"/>
+                            <field name="product_uom_id" groups="uom.group_uom"/>
+                        </div>
+                        <field name="batch_id"/>
+                    </group>
+                    <group string="Purchase Order">
+                        <field name="purchase_line_id" options="{'no_create': True, 'no_open': True}" required="candidate_line_ids"/>
+                        <field name="purchase_id"/>
+                        <field name="line_product_qty"/>
+                        <field name="line_qty_received"/>
+                        <field name="line_qty_invoiced"/>
+                        <field name="create_bill"/>
+                    </group>
+                </group>
+                <div class="alert alert-info" role="alert" invisible="candidate_line_ids">
+                    No confirmed purchase order of this supplier contains this product.
+                    Keep the units as an adjustment, or create and confirm a purchase order first.
+                </div>
+                <p class="text-muted" invisible="not candidate_line_ids">
+                    The units are already in stock. Attaching links this receipt line to the purchase
+                    order line and raises its ordered quantity by the same amount, so no new receipt
+                    is created and the vendor bill can cover the over-shipment.
+                </p>
+                <footer>
+                    <button name="action_confirm" type="object" string="Attach" class="btn-primary"
+                            invisible="not candidate_line_ids" data-hotkey="q"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- List View -->
+    <record id="jtl_connector_view_list" model="ir.ui.view">
+        <field name="name">luumos.jtl.connector.view.list</field>
+        <field name="model">luumos.jtl.connector</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="jtl_redirect_uri"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <!-- Form view -->
+    <record id="jtl_connector_view_form" model="ir.ui.view">
+        <field name="name">luumos.jtl.connector.view.form</field>
+        <field name="model">luumos.jtl.connector</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_get_authorization" string="Authorize"
+                            type="object" class="oe_highlight" invisible="state == 'connected' and not jtl_token_last_error"/>
+                    <button name="action_jtl_refresh_token" string="Refresh Token"
+                            type="object" class="oe_highlight" invisible="state == 'draft'"/>
+                    <button name="action_jtl_customer_account" type="object"
+                            string="JTL Customer Account" class="btn-secondary"/>
+                    <button name="%(jtl_ffn_connector_by_luumos.action_jtl_manual_operation_wizard)d" type="action"
+                            string="Manual Operation" icon="fa-exchange" class="btn-secondary"
+                            invisible="state == 'draft'" groups="jtl_ffn_connector_by_luumos.group_jtl_ffn_admin"/>
+                    <field name="state" widget="statusbar" invisible="1"/>
+                    <field name="active" invisible="1"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" text="Connected" invisible="state  == 'draft'"/>
+                    <div>
+                        <h1>
+                            <field name="name" readonly="state == 'connected'"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group string="Instance Details">
+                            <field name="jtl_client_secret" readonly="state == 'connected'"/>
+                            <field name="jtl_client_id" readonly="state == 'connected'"/>
+                            <field name="jtl_redirect_uri" placeholder="https://your-odoo.example.com/luumos_jtl/oauth/callback" readonly="state == 'connected'"/>
+                            <field name="jtl_fulfiller_id" invisible="state != 'connected'" readonly="1"/>
+                            <field name="jtl_api_base_url" readonly="state == 'connected'"/>
+                            <field name="jtl_tz"/>
+                        </group>
+                        <group>
+                            <field name="jtl_access_token" widget="char" readonly="1" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; display: block;"/>
+                            <field name="jtl_refresh_token" widget="char" readonly="1" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; display: block;"/>
+                            <field name="jtl_token_date" readonly="1"/>
+                            <field name="jtl_token_expiry_date" readonly="1"/>
+                            <field name="jtl_token_last_error" readonly="1" invisible="not jtl_token_last_error" decoration-danger="1"/>
+                            <field name="jtl_mail_alert_users_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Product Sync">
+                            <group>
+                                <group>
+                                    <field name="jtl_product_categories_ids" widget="many2many_tags"/>
+                                    <field name="jtl_product_pricelist_id"/>
+                                    <field name="jtl_fetch_jfsku_product_ids" widget="many2many_tags"/>
+                                    <field name="jtl_product_error_alerts_ids" widget="many2many_tags"/>
+                                    <field name="last_product_next_page" invisible="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Stock Sync">
+                            <group>
+                                <group>
+                                    <field name="jtl_stock_warehouse_id"/>
+                                    <field name="jtl_stock_location_id"/>
+                                    <field name="jtl_scrap_location_id"/>
+                                    <field name="jtl_stock_error_alerts_ids" widget="many2many_tags"/>
+                                    <field name="jtl_stock_available_loc_ids" invisible="1"/>
+                                    <field name="last_stock_next_page" invisible="1"/>
+                                    <field name="luumos_jtl_last_stock_sync_date"/>
+                                    <field name="jtl_last_stock_sync_attempt"/>
+                                    <field name="jtl_stock_staleness_days"/>
+                                    <field name="jtl_stock_staleness_batch_size"/>
+                                    <field name="jtl_stock_reconcile_batch_size"/>
+                                    <field name="jtl_stock_reconcile_auto_apply"/>
+                                    <field name="jtl_reconcile_exclude_picking_type_ids" widget="many2many_tags"/>
+                                    <field name="jtl_reconcile_pending_shipping_statuses"/>
+                                </group>
+                            </group>
+                            <div class="oe_button_box">
+                                <button name="action_reconcile_stock_dry_run" string="Reconcile Stock — Dry Run (report only)"
+                                        type="object" class="btn-secondary"
+                                        help="Fetch full JTL snapshot, diff vs Odoo location, emit CSV attachment + chatter summary. No writes."/>
+                                <button name="action_reconcile_stock_apply" string="Reconcile Stock — APPLY (writes)"
+                                        type="object" class="btn-danger"
+                                        confirm="This will WRITE stock corrections to the configured JTL stock location (up to batch cap) via inventory adjustment. Dry-run first to preview. Proceed?"
+                                        help="Run diff and apply corrections for drift+stale SKUs via inventory adjustment. Hard-scoped to jtl_stock_location_id. Explicit write — dry-run first."/>
+                            </div>
+                        </page>
+                        <page string="Internal Sync">
+                            <group>
+                                <group>
+                                    <field name="jtl_internal_sync_date"/>
+                                    <field name="jtl_internal_error_alerts_ids" widget="many2many_tags"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="jtl_internal_sync_mapping_ids">
+                                    <list editable="bottom">
+                                        <field name="jtl_operation_type_id"/>
+                                        <field name="jtl_source_location_all"/>
+                                        <field name="jtl_source_location_id" domain="[('id', 'in', parent.jtl_stock_available_loc_ids)]"
+                                               invisible="jtl_source_location_all"/>
+                                        <field name="jtl_destination_location_all"/>
+                                        <field name="jtl_destination_location_id" domain="[('id', 'in', parent.jtl_stock_available_loc_ids)]"
+                                               invisible="jtl_destination_location_all"/>
+                                        <field name="jtl_trigger_status"/>
+                                        <field name="jtl_sync_delay"/>
+                                        <field name="jtl_sync_as"/>
+                                    </list>
+                                </field>
+                            </group>
+                        </page>
+                        <page string="Outbound Sync">
+                            <group>
+                                <group>
+                                    <field name="jtl_outbound_operation_types_ids" widget="many2many_tags"/>
+                                    <field name="jtl_outbound_trigger_status"/>
+                                    <field name="luumos_jtl_shipping_method_id" domain="[('luumos_jtl_shipping_method_id', '!=', False)]"/>
+                                    <field name="jtl_outbound_sync_delay"/>
+                                    <field name="outbound_sync_date"/>
+                                    <field name="jtl_outbound_error_alerts_ids" widget="many2many_tags"/>
+                                    <field name="jtl_invoice_report_id"
+                                           options="{'no_create': True, 'no_open': True}"
+                                           placeholder="Pro-forma invoice"/>
+                                    <field name="jtl_delivery_report_id"
+                                           options="{'no_create': True, 'no_open': True}"
+                                           placeholder="Standard delivery slip"/>
+                                    <field name="jtl_available_outbound_operation_ids" invisible="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Inbound Sync">
+                            <group>
+                                <group>
+                                    <field name="jtl_inbound_operation_types_ids" widget="many2many_tags"/>
+                                    <field name="jtl_inbound_trigger_status"/>
+                                    <field name="jtl_inbound_sync_delay"/>
+                                    <field name="inbound_sync_date"/>
+                                    <field name="jtl_inbound_error_alerts_ids" widget="many2many_tags"/>
+                                    <field name="jtl_available_inbound_operation_ids" invisible="1"/>
+                                </group>
+                                <group string="Handling Mode">
+                                    <field name="inbound_handling"/>
+                                    <div colspan="2" class="text-muted">
+                                        The default is applied when a supplier has no per-partner
+                                        override (<i>Sales &amp; Purchase → JTL FFN</i>).
+                                    </div>
+                                    <field name="jtl_inbound_batch_run_hour" widget="float_time"/>
+                                    <field name="jtl_inbound_batch_last_run_date"/>
+                                    <field name="jtl_inbound_overage_picking_type_id"/>
+                                    <field name="jtl_inbound_batch_digest_emails" placeholder="ops@example.com, inbound-list@example.com"/>
+                                    <field name="jtl_inbound_batch_skip_activity"/>
+                                    <field name="jtl_inbound_batch_activity_user_id" invisible="not jtl_inbound_batch_skip_activity"/>
+                                    <button name="action_send_supplier_inbound_batches_now" type="object"
+                                            string="Send Nightly Inbound Batches Now" class="btn-secondary"
+                                            colspan="2"
+                                            confirm="This sends one JTL inbound per supplier on aggregated handling for all their open receipts, ignoring the scheduled time. Suppliers already sent tonight are skipped. Continue?"
+                                            help="Run the nightly per-supplier inbound batch writer now."/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Return Sync">
+                            <group>
+                                <group>
+                                    <field name="jtl_return_operation_types_ids" widget="many2many_tags"/>
+                                    <field name="jtl_return_trigger_status"/>
+                                    <field name="jtl_return_sync_delay"/>
+                                    <field name="return_sync_date"/>
+                                    <field name="jtl_last_returns_sync" readonly="1"/>
+                                    <field name="jtl_return_error_alerts_ids" widget="many2many_tags"/>
+                                    <field name="jtl_available_return_operation_ids" invisible="1"/>
+                                </group>
+                                <group string="Import from JTL">
+                                    <field name="jtl_return_import_watermark"/>
+                                    <field name="jtl_return_arrived_location_id"/>
+                                    <field name="jtl_return_hold_location_id"/>
+                                    <field name="jtl_return_activity_user_id"/>
+                                    <field name="jtl_external_refund_journal_id"/>
+                                    <field name="jtl_return_backfill_from"/>
+                                </group>
+                            </group>
+                            <div class="oe_button_box">
+                                <button name="action_backfill_jtl_returns" string="Fetch Returns Since"
+                                        type="object" class="btn-secondary"
+                                        confirm="Pages the JTL return list back to 'Fetch Returns Since' and imports every return not yet in Odoo (return picking + negative sale line). Returns already in Odoo are skipped. Proceed?"
+                                        help="Manual backfill of the JTL -> Odoo return import. Same code path and dedup as the cron 'JTL: Fetch Return Sync (JTL -> Odoo)'."/>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+                <!-- Chatter — surfaces messages/attachments posted by the
+                     stock-drift plan methods (staleness sweep, reconcile
+                     dry-run + apply) and any activities scheduled by users.
+                     Odoo 18: use the <chatter/> element, not the legacy
+                     div+fields pattern (the latter renders as raw record
+                     lists — known rendering issue). -->
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <!-- Search view -->
+    <record id="jtl_connector_view_search" model="ir.ui.view">
+        <field name="name">luumos.jtl.connector.view.search</field>
+        <field name="model">luumos.jtl.connector</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+    <!-- Window action -->
+    <record id="jtl_connector_action" model="ir.actions.act_window">
+        <field name="name">JTL-FFN Instance</field>
+        <field name="res_model">luumos.jtl.connector</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'create': False}</field>
+    </record>
+    <!-- Menu items -->
+    <menuitem id="jtl_ffn_connector_menu_root" name="JTL"
+              groups="jtl_ffn_connector_by_luumos.group_jtl_ffn_admin"
+              web_icon="jtl_ffn_connector_by_luumos,static/description/icon.png"/>
+
+    <menuitem id="jtl_connector_menu" name="Instance"
+              parent="jtl_ffn_connector_menu_root"
+              action="jtl_connector_action"
+              sequence="5"/>
+
+    <menuitem id="jtl_queues_menu" name="Queues"
+              parent="jtl_ffn_connector_menu_root"
+              sequence="50"/>
+    <!-- Server Actions -->
+    <record id="action_re_authorise_jtl_ffn" model="ir.actions.server">
+        <field name="name">JTL: Re-Authorize</field>
+        <field name="model_id" ref="jtl_ffn_connector_by_luumos.model_luumos_jtl_connector"/>
+        <field name="binding_model_id" ref="jtl_ffn_connector_by_luumos.model_luumos_jtl_connector"/>
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_get_authorization()
+        </field>
+    </record>
+    <record id="action_fetch_fulfiller_id_jtl" model="ir.actions.server">
+        <field name="name">JTL: Fetch Fulfiller ID</field>
+        <field name="model_id" ref="jtl_ffn_connector_by_luumos.model_luumos_jtl_connector"/>
+        <field name="binding_model_id" ref="jtl_ffn_connector_by_luumos.model_luumos_jtl_connector"/>
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_get_fulfiller_id()
+        </field>
+    </record>
+    <record id="action_get_all_jtl_shipping_method" model="ir.actions.server">
+        <field name="name">JTL: Fetch Shipping Methods</field>
+        <field name="model_id" ref="jtl_ffn_connector_by_luumos.model_luumos_jtl_connector"/>
+        <field name="binding_model_id" ref="jtl_ffn_connector_by_luumos.model_luumos_jtl_connector"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_fetch_jtl_shipping_method()
+        </field>
+    </record>
+    <record id="action_print_jtl_outbound_orders_excel" model="ir.actions.server">
+        <field name="name">JTL: Print Outbounds</field>
+        <field name="model_id" ref="jtl_ffn_connector_by_luumos.model_luumos_jtl_connector"/>
+        <field name="binding_model_id" ref="jtl_ffn_connector_by_luumos.model_luumos_jtl_connector"/>
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_print_jtl_outbounds()
+        </field>
+    </record>
+    <record id="action_print_jtl_return_orders_excel" model="ir.actions.server">
+        <field name="name">JTL: Print Returns</field>
+        <field name="model_id" ref="jtl_ffn_connector_by_luumos.model_luumos_jtl_connector"/>
+        <field name="binding_model_id" ref="jtl_ffn_connector_by_luumos.model_luumos_jtl_connector"/>
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_print_jtl_returns()
+        </field>
+    </record>
+</odoo>

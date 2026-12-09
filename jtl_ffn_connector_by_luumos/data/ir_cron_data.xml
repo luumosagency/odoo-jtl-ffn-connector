@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="1">
+        <!-- Cron to sync products (Odoo -> JTL) -->
+        <record id="ir_cron_jtl_product_sync" model="ir.cron">
+            <field name="name">JTL: Product Sync (Odoo → JTL)</field>
+            <field name="model_id" ref="model_luumos_jtl_connector"/>
+            <field name="state">code</field>
+            <field name="code">model.sync_jtl_products_cron()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name='interval_number'>3</field>
+            <field name='interval_type'>hours</field>
+            <field name="priority">2</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron to sync products (JTL -> Odoo -> JTL) -->
+        <record id="ir_cron_odoo_jtl_product_external_sync" model="ir.cron">
+            <field name="name">JTL: Product Update (JTL → Odoo) (Manual/one-time)</field>
+            <field name="model_id" ref="model_luumos_jtl_connector"/>
+            <field name="state">code</field>
+            <field name="code">model.jtl_product_external_sync_cron()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name='interval_number'>1</field>
+            <field name='interval_type'>months</field>
+            <field name="priority">2</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron to fetch products jfsku (JTL -> Odoo) -->
+        <record id="ir_cron_odoo_fetch_jtl_product_jfsku" model="ir.cron">
+            <field name="name">JTL: Fetch Product JFSKU (JTL → Odoo)</field>
+            <field name="model_id" ref="model_luumos_jtl_connector"/>
+            <field name="state">code</field>
+            <field name="code">model.jtl_fetch_product_jfsku_cron()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name='interval_number'>1</field>
+            <field name='interval_type'>months</field>
+            <field name="priority">2</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron to process product queue lines (Product Queue) -->
+        <record id="ir_cron_odoo_jtl_product_queue_process" model="ir.cron">
+            <field name="name">JTL: Process Product Queue</field>
+            <field name="model_id" ref="model_luumos_jtl_product_data_queue_line"/>
+            <field name="state">code</field>
+            <field name="code">model.jtl_process_product_queue_lines()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name='interval_number'>5</field>
+            <field name='interval_type'>minutes</field>
+            <field name="priority">1</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron to sync complete stock manually (JTL -> Odoo) -->
+        <record id="ir_cron_jtl_stock_complete_sync" model="ir.cron">
+            <field name="name">JTL: Stock Complete Sync (Manual)</field>
+            <field name="model_id" ref="model_luumos_jtl_connector"/>
+            <field name="state">code</field>
+            <field name="code">model.action_manual_complete_stock_sync()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name='interval_number'>1</field>
+            <field name='interval_type'>months</field>
+            <field name="priority">3</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron to update stock daily (JTL -> Odoo) -->
+        <record id="ir_cron_stock_update_sync" model="ir.cron">
+            <field name="name">JTL: Stock Update Sync (JTL → Odoo)</field>
+            <field name="model_id" ref="model_luumos_jtl_connector"/>
+            <field name="state">code</field>
+            <field name="code">model.cron_stock_update_sync()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_type">days</field>
+            <field name="interval_number">1</field>
+            <field name="priority">3</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron for JTL stock reconciliation APPLY (writes) —
+             no-ops unless luumos.jtl.connector.jtl_stock_reconcile_auto_apply is True -->
+        <record id="ir_cron_jtl_stock_reconcile_apply" model="ir.cron">
+            <field name="name">JTL: Stock Reconciliation Apply (writes)</field>
+            <field name="model_id" ref="model_luumos_jtl_connector"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_reconcile_stock_apply()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_type">weeks</field>
+            <field name="interval_number">1</field>
+            <field name="priority">5</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron for JTL stock reconciliation dry-run report -->
+        <record id="ir_cron_jtl_stock_reconcile_dry_run" model="ir.cron">
+            <field name="name">JTL: Stock Reconciliation Report (dry-run)</field>
+            <field name="model_id" ref="model_luumos_jtl_connector"/>
+            <field name="state">code</field>
+            <field name="code">model.search([('active','=',True)], limit=1).action_reconcile_stock_dry_run()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_type">weeks</field>
+            <field name="interval_number">1</field>
+            <field name="priority">4</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron to sweep stale-stock products (JTL -> Odoo) -->
+        <record id="ir_cron_jtl_stock_staleness_sweep" model="ir.cron">
+            <field name="name">JTL: Stock Staleness Sweep (JTL → Odoo)</field>
+            <field name="model_id" ref="model_luumos_jtl_connector"/>
+            <field name="state">code</field>
+            <field name="code">model.action_sweep_stale_stock()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_type">hours</field>
+            <field name="interval_number">6</field>
+            <field name="priority">3</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron to process stock queue lines -->
+        <record id="ir_cron_odoo_jtl_stock_queue_process" model="ir.cron">
+            <field name="name">JTL: Process Stock Queue</field>
+            <field name="model_id" ref="model_luumos_jtl_stock_data_queue_line"/>
+            <field name="state">code</field>
+            <field name="code">model.jtl_process_stock_queue_lines()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name='interval_number'>5</field>
+            <field name='interval_type'>minutes</field>
+            <field name="priority">2</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron to sync outbounds (Odoo -> JTL) -->
+        <record id="ir_cron_jtl_outbound_sync" model="ir.cron">
+            <field name="name">JTL: Outbound Sync (Odoo → JTL)</field>
+            <field name="model_id" ref="model_luumos_jtl_connector"/>
+            <field name="state">code</field>
+            <field name="code">model.sync_jtl_outbound_cron()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name='interval_number'>10</field>
+            <field name='interval_type'>minutes</field>
+            <field name="priority">4</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron to process outbound queue lines -->
+        <record id="ir_cron_odoo_jtl_outbound_queue_process" model="ir.cron">
+            <field name="name">JTL: Process Outbound Queue</field>
+            <field name="model_id" ref="model_luumos_jtl_outbound_data_queue_line"/>
+            <field name="state">code</field>
+            <field name="code">model.jtl_process_outbound_queue_lines()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name='interval_number'>5</field>
+            <field name='interval_type'>minutes</field>
+            <field name="priority">1</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron to fetch Outbound shipping details -->
+        <record id="ir_cron_jtl_shipping_update_outbound" model="ir.cron">
+            <field name="name">JTL: Outbound Shipping Update (JTL -> Odoo)</field>
+            <field name="model_id" ref="model_luumos_jtl_outbound_data_queue_line"/>
+            <field name="state">code</field>
+            <field name="code">model.fetch_outbound_shipping_info()</field>
+            <field name="interval_number">5</field>
+            <field name="interval_type">minutes</field>
+            <field name="priority">3</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron to sync inbound (Odoo -> JTL) -->
+        <record id="ir_cron_jtl_inbound_sync" model="ir.cron">
+            <field name="name">JTL: Inbound Sync (Odoo → JTL)</field>
+            <field name="model_id" ref="model_luumos_jtl_connector"/>
+            <field name="state">code</field>
+            <field name="code">model.sync_jtl_inbound_cron()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name='interval_number'>10</field>
+            <field name='interval_type'>minutes</field>
+            <field name="priority">4</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Nightly per-supplier inbound batches. Ticks every 30 min;
+             the method itself waits for jtl_inbound_batch_run_hour (instance time zone)
+             and runs once per day. No-op while no supplier is on aggregated handling. -->
+        <record id="ir_cron_jtl_supplier_inbound_batches" model="ir.cron">
+            <field name="name">JTL: Nightly Supplier Inbound Batches (Odoo → JTL)</field>
+            <field name="model_id" ref="model_luumos_jtl_connector"/>
+            <field name="state">code</field>
+            <field name="code">model.sync_jtl_supplier_inbound_batches()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name='interval_number'>30</field>
+            <field name='interval_type'>minutes</field>
+            <field name="priority">4</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron to sync internal transfers (Odoo -> JTL) -->
+        <record id="ir_cron_jtl_internal_sync" model="ir.cron">
+            <field name="name">JTL: Internal Sync (Odoo → JTL)</field>
+            <field name="model_id" ref="model_luumos_jtl_connector"/>
+            <field name="state">code</field>
+            <field name="code">model.sync_jtl_internal_cron()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">5</field>
+            <field name="interval_type">minutes</field>
+            <field name="priority">4</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron to process inbound queue lines -->
+        <record id="ir_cron_odoo_jtl_inbound_queue_process" model="ir.cron">
+            <field name="name">JTL: Process Inbound Queue</field>
+            <field name="model_id" ref="model_luumos_jtl_inbound_data_queue_line"/>
+            <field name="state">code</field>
+            <field name="code">model.jtl_process_inbound_queue_lines()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name='interval_number'>5</field>
+            <field name='interval_type'>minutes</field>
+            <field name="priority">3</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron to fetch inbound shipping details -->
+        <record id="ir_cron_jtl_shipping_update_inbound" model="ir.cron">
+            <field name="name">JTL: Inbound Shipping Update (JTL -> Odoo)</field>
+            <field name="model_id" ref="model_luumos_jtl_inbound_data_queue_line"/>
+            <field name="state">code</field>
+            <field name="code">model.fetch_inbound_shipping_info()</field>
+            <field name="interval_number">5</field>
+            <field name="interval_type">minutes</field>
+            <field name="priority">3</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron to sync returns (Odoo -> JTL) -->
+        <record id="ir_cron_jtl_return_sync" model="ir.cron">
+            <field name="name">JTL: Return Sync (Odoo → JTL)</field>
+            <field name="model_id" ref="model_luumos_jtl_connector"/>
+            <field name="state">code</field>
+            <field name="code">model.sync_jtl_return_cron()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name='interval_number'>10</field>
+            <field name='interval_type'>minutes</field>
+            <field name="priority">5</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron to process return queues -->
+        <record id="ir_cron_jtl_return_queue_process" model="ir.cron">
+            <field name="name">JTL: Process Return Queues</field>
+            <field name="model_id" ref="model_luumos_jtl_return_data_queue_line"/>
+            <field name="state">code</field>
+            <field name="code">model.jtl_process_return_queue_lines()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name='interval_number'>5</field>
+            <field name='interval_type'>minutes</field>
+            <field name="priority">5</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron to fetch return shipping details -->
+        <record id="ir_cron_jtl_shipping_update_return" model="ir.cron">
+            <field name="name">JTL: Return Shipping Update (JTL -> Odoo)</field>
+            <field name="model_id" ref="model_luumos_jtl_return_data_queue_line"/>
+            <field name="state">code</field>
+            <field name="code">model.fetch_return_shipping_info()</field>
+            <field name="interval_number">5</field>
+            <field name="interval_type">minutes</field>
+            <field name="priority">5</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron to get return orders from JTL to Odoo -->
+        <record id="ir_cron_jtl_fetch_return_sync" model="ir.cron">
+            <field name="name">JTL: Fetch Return Sync (JTL -> Odoo)</field>
+            <field name="model_id" ref="model_luumos_jtl_return_data_queue_line"/>
+            <field name="state">code</field>
+            <field name="code">model.sync_return_from_jtl()</field>
+            <field name="interval_number">10</field>
+            <field name="interval_type">minutes</field>
+            <field name="priority">5</field>
+            <field name="active" eval="False"/>
+        </record>
+        <!-- Cron to auto delete queues and logs -->
+        <record id="ir_cron_jtl_auto_dlt_queue_logs" model="ir.cron">
+            <field name="name">JTL: Auto Delete Queues and Logs</field>
+            <field name="model_id" ref="model_luumos_jtl_connector"/>
+            <field name="state">code</field>
+            <field name="code">model.auto_dlt_queues_logs()</field>
+            <field name="interval_number">5</field>
+            <field name="interval_type">hours</field>
+            <field name="priority">5</field>
+            <field name="active" eval="False"/>
+        </record>
+        <record id="ir_cron_periodical_stock__sync" model="ir.cron">
+            <field name="name">JTL: Periodical Stock Sync (JTL → Odoo)</field>
+            <field name="model_id" ref="product.model_product_product"/>
+            <field name="state">code</field>
+            <field name="code">model.action_periodical_stock_sync_jtl()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_type">weeks</field>
+            <field name="interval_number">2</field>
+            <field name="priority">3</field>
+            <field name="active" eval="False"/>
+        </record>
+    </data>
+</odoo>

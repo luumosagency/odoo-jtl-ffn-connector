@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="jtl_alert_config_view_list" model="ir.ui.view">
+        <field name="name">luumos.jtl.alert.config.list</field>
+        <field name="model">luumos.jtl.alert.config</field>
+        <field name="arch" type="xml">
+            <list editable="bottom" create="false" delete="false">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code" readonly="1"/>
+                <field name="description" optional="show"/>
+                <field name="send_email" widget="boolean_toggle"/>
+                <field name="send_discuss" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="jtl_alert_config_view_form" model="ir.ui.view">
+        <field name="name">luumos.jtl.alert.config.form</field>
+        <field name="model">luumos.jtl.alert.config</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="send_email" widget="boolean_toggle"/>
+                            <field name="send_discuss" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="jtl_alert_config_action" model="ir.actions.act_window">
+        <field name="name">Alerts</field>
+        <field name="res_model">luumos.jtl.alert.config</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No alerts configured.</p>
+            <p>Toggle Email and Discuss for each alert type.</p>
+        </field>
+    </record>
+
+    <menuitem id="jtl_config_alerts_menu" name="Alerts"
+              parent="jtl_config_menu"
+              action="jtl_alert_config_action"
+              sequence="2"/>
+</odoo>

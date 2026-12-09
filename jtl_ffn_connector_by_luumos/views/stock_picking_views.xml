@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Inherited Form View -->
+    <record id="view_picking_form" model="ir.ui.view">
+        <field name="name">stock.picking.view.form.inherit.jtl.ffn.connector</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_jtl_ffn_order_ref_redirect" type="object"
+                        class="oe_stat_button" icon="fa-truck"
+                        string="JTL"
+                        invisible="not luumos_jtl_sync and not luumos_jtl_outbound_inbound_id">
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="luumos_jtl_sync" string="JTL">
+                    <group>
+                        <group>
+                            <field name="luumos_jtl_sync" readonly="1"/>
+                            <field name="luumos_jtl_outbound_inbound_id" string="JTL External id" readonly="1"/>
+                            <field name="luumos_jtl_initial_sync" readonly="1"/>
+                            <field name="luumos_jtl_last_sync_date" readonly="1"/>
+                            <field name="luumos_jtl_validation_date" readonly="1"/>
+                            <field name="luumos_jtl_sync_process" readonly="1"/>
+                            <field name="luumos_jtl_shipping_status" readonly="1"/>
+                            <field name="luumos_jtl_inbound_batch_id" readonly="1"
+                                   invisible="not luumos_jtl_inbound_batch_id"/>
+                            <field name="luumos_jtl_inbound_overage" readonly="1"
+                                   invisible="not luumos_jtl_inbound_overage"/>
+                        </group>
+                        <group>
+                            <field name="luumos_jtl_outbound_hold"
+                                   invisible="picking_type_code != 'outgoing'"
+                                   readonly="state in ('done', 'cancel')"/>
+                            <field name="luumos_jtl_return_tracking_ref" readonly="1"
+                                   invisible="not luumos_jtl_return_tracking_ref"/>
+                            <field name="luumos_jtl_return_carrier_id" readonly="1"
+                                   invisible="not luumos_jtl_return_carrier_id"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+            <xpath expr="//sheet//field[@name='partner_id']" position="attributes">
+                <attribute name="readonly">state in ['cancel', 'done'] or luumos_jtl_sync</attribute>
+            </xpath>
+            <xpath expr="//sheet//field[@name='picking_type_id']" position="attributes">
+                <attribute name="readonly">state in ['cancel', 'done'] or luumos_jtl_sync</attribute>
+            </xpath>
+            <xpath expr="//sheet//field[@name='location_id'][2]" position="attributes">
+                <attribute name="readonly">state in ['cancel', 'done'] or luumos_jtl_sync</attribute>
+            </xpath>
+<!--            <xpath expr="//sheet//field[@name='scheduled_date']" position="attributes">-->
+<!--                <attribute name="readonly">state in ['cancel', 'done'] or luumos_jtl_sync</attribute>-->
+<!--            </xpath>-->
+            <xpath expr="//sheet//field[@name='origin']" position="attributes">
+                <attribute name="readonly">state in ['cancel', 'done'] or luumos_jtl_sync</attribute>
+            </xpath>
+            <xpath expr="//notebook/page[@name='operations']/field[@name='move_ids_without_package']" position="attributes">
+                <attribute name="readonly">state == 'done' and is_locked or luumos_jtl_sync</attribute>
+            </xpath>
+            <xpath expr="//notebook/page[@name='extra']//field[@name='move_type']" position="attributes">
+                <attribute name="readonly">state in ['cancel', 'done'] or luumos_jtl_sync</attribute>
+            </xpath>
+            <xpath expr="//notebook/page[@name='extra']//field[@name='user_id']" position="attributes">
+                <attribute name="readonly">state in ['cancel', 'done'] or luumos_jtl_sync</attribute>
+            </xpath>
+            <xpath expr="//notebook/page[@name='note']/field[@name='note']" position="attributes">
+                <attribute name="readonly">luumos_jtl_sync</attribute>
+            </xpath>
+             <xpath expr="//notebook/page[@name='extra']//group[1]//group[1]" position="inside">
+                <field name="luumos_jtl_pricelist_id" readonly="state in ['cancel', 'done'] or luumos_jtl_sync" invisible="picking_type_code != 'internal'"/>
+            </xpath>
+            <xpath expr="//notebook/page[@name='operations']/field[@name='move_ids_without_package']/list" position="inside">
+                <field name="luumos_jtl_internal_unit_price" readonly="1" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+    <!-- Stock carrier picking form view -->
+    <record id="view_picking_withcarrier_out_form" model="ir.ui.view">
+        <field name="name">delivery.stock.picking_withcarrier.form.view.inherit.jtl.ffn.connector</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock_delivery.view_picking_withcarrier_out_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='carrier_data']//field[@name='carrier_id']" position="attributes">
+                <attribute name="readonly">state in ('done', 'cancel') or luumos_jtl_sync</attribute>
+            </xpath>
+            <xpath expr="//group[@name='carrier_data']//field[@name='carrier_tracking_ref']" position="attributes">
+                <attribute name="readonly">luumos_jtl_sync</attribute>
+            </xpath>
+            <xpath expr="//group[@name='carrier_data']//field[@name='shipping_weight']" position="attributes">
+                <attribute name="readonly">luumos_jtl_sync</attribute>
+            </xpath>
+        </field>
+    </record>
+    <!-- Server Actions -->
+    <record id="action_manual_sync_to_jtl_outbound" model="ir.actions.server">
+        <field name="name">JTL: Sync Transfer</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_sync_to_jtl()
+        </field>
+    </record>
+    <record id="action_fetch_jtl_outbound_info" model="ir.actions.server">
+        <field name="name">JTL: Fetch Status</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_fetch_jtl_outbound_info()
+        </field>
+    </record>
+    <record id="action_download_jtl_return_label" model="ir.actions.server">
+        <field name="name">JTL: Return Label</field>
+        <field name="model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_model_id" ref="stock.model_stock_picking"/>
+        <field name="binding_view_types">form</field>
+        <field name="state">code</field>
+        <field name="code">
+            action = records.action_download_jtl_return_label()
+        </field>
+    </record>
+</odoo>

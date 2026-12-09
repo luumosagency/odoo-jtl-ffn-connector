@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Tag on the customer care task a Return to sender opens. -->
+    <data noupdate="1">
+        <record id="tag_return_to_sender" model="project.tags">
+            <field name="name">returntosender</field>
+            <field name="color">2</field>
+        </record>
+    </data>
+</odoo>

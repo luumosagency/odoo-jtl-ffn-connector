@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!-- Group Category -->
+        <record id="jtl_ffn_connector_by_luumos.module_category_jtl_ffn_connector_by_luumos" model="ir.module.category">
+            <field name="name">JTL FFN</field>
+        </record>
+        <!-- User Groups -->
+        <record id="group_jtl_ffn_admin" model="res.groups">
+            <field name="name">Administrator</field>
+            <field name="category_id" ref="jtl_ffn_connector_by_luumos.module_category_jtl_ffn_connector_by_luumos"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        </record>
+    </data>
+</odoo>

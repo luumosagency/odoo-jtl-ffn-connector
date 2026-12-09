@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="jtl_execution_log_view_list" model="ir.ui.view">
+        <field name="name">luumos.jtl.execution.log.list</field>
+        <field name="model">luumos.jtl.execution.log</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" default_order="id desc"
+                  decoration-danger="not success" decoration-success="success">
+                <field name="create_date" string="Timestamp"/>
+                <field name="jtl_instance_id" optional="hide"/>
+                <field name="operation"/>
+                <field name="http_method"/>
+                <field name="endpoint"/>
+                <field name="object_ref" string="Object"/>
+                <field name="status_code"/>
+                <field name="success" widget="boolean_toggle" readonly="1"/>
+                <field name="duration_ms" string="Duration (ms)"/>
+                <field name="message" optional="show"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="jtl_execution_log_view_form" model="ir.ui.view">
+        <field name="name">luumos.jtl.execution.log.form</field>
+        <field name="model">luumos.jtl.execution.log</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="create_date" string="Timestamp"/>
+                            <field name="jtl_instance_id"/>
+                            <field name="operation"/>
+                            <field name="http_method"/>
+                        </group>
+                        <group>
+                            <field name="status_code"/>
+                            <field name="success"/>
+                            <field name="duration_ms"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="endpoint"/>
+                        <field name="object_ref"/>
+                        <field name="message"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="jtl_execution_log_view_search" model="ir.ui.view">
+        <field name="name">luumos.jtl.execution.log.search</field>
+        <field name="model">luumos.jtl.execution.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="endpoint"/>
+                <field name="object_ref" string="Object"/>
+                <field name="operation"/>
+                <field name="http_method"/>
+                <field name="status_code"/>
+                <filter name="failed" string="Failed" domain="[('success', '=', False)]"/>
+                <filter name="successful" string="Successful" domain="[('success', '=', True)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_operation" string="Operation" context="{'group_by': 'operation'}"/>
+                    <filter name="group_method" string="Method" context="{'group_by': 'http_method'}"/>
+                    <filter name="group_success" string="Success" context="{'group_by': 'success'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="jtl_execution_log_action" model="ir.actions.act_window">
+        <field name="name">Execution Log</field>
+        <field name="res_model">luumos.jtl.execution.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_failed': 0}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No API calls logged yet.</p>
+            <p>Every JTL API call is recorded here with timestamp, endpoint, and status.</p>
+        </field>
+    </record>
+
+    <menuitem id="jtl_config_execution_log_menu" name="Execution Log"
+              parent="jtl_config_menu"
+              action="jtl_execution_log_action"
+              sequence="4"/>
+</odoo>
