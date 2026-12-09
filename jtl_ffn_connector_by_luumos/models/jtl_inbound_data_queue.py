@@ -116,7 +116,7 @@ class JTLInboundDataQueueLine(models.Model):
         items = []
         # JTL rejects a zero-quantity item with a 400 and the whole inbound
         # with it; a zero line has nothing to receive.
-        for move in picking.move_ids_without_package.filtered(
+        for move in picking.move_ids.filtered(
                 lambda m: m.product_uom_qty > 0):
             product = move.product_id
             items.append({
@@ -242,7 +242,7 @@ class JTLInboundDataQueueLine(models.Model):
                     continue
                 picking = line.jtl_delivery_id
 
-                missing_products = picking.move_ids_without_package.filtered(
+                missing_products = picking.move_ids.filtered(
                     lambda m: m.product_uom_qty > 0 and not m.product_id.luumos_jtl_external_id)
                 if missing_products:
                     missing_names = ', '.join(

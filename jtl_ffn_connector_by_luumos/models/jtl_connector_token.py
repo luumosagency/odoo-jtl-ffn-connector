@@ -27,7 +27,7 @@ class JTLConnectorToken(models.Model):
     refresh_rejected = fields.Boolean(
         help='JTL refused the refresh token: the instance needs a new authorization.')
 
-    _sql_constraints = [
-        ('connector_uniq', 'unique(connector_id)',
-         'A JTL connector has exactly one token record.'),
-    ]
+    _connector_uniq = models.Constraint(
+        'unique(connector_id)',
+        'A JTL connector has exactly one token record.',
+    )

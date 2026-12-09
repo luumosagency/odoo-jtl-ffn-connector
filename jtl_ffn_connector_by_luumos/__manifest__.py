@@ -2,7 +2,7 @@
 # Part of jtl_ffn_connector_by_luumos. See LICENSE file for full copyright and licensing details.
 {
     'name': 'JTL Fulfillment Network Connector by Luumos',
-    'version': '18.0.1.0.0',
+    'version': '19.0.1.0.0',
     'category': 'Inventory/Inventory',
     'summary': 'Run your fulfillment through the JTL Fulfillment Network: products, stock, deliveries, receipts and returns',
     'description': """

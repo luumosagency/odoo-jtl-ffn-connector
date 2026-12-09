@@ -152,7 +152,7 @@
                 <filter string="Partially Completed" domain="[('state', '=', 'partially_completed')]" name="partially_completed"/>
                 <filter string="Completed" domain="[('state', '=', 'completed')]" name="all_done"/>
                 <filter string="Failed" name="all_failed" domain="[('state', '=', 'failed')]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter string="State" name="state" context="{'group_by': 'state'}"/>
                 </group>
             </search>

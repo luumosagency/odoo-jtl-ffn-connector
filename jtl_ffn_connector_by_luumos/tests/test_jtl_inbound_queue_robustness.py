@@ -65,7 +65,6 @@ class TestJtlInboundQueueRobustness(TransactionCase):
             'location_id': self.supplier_loc.id,
             'location_dest_id': self.stock.id,
             'move_ids': [(0, 0, {
-                'name': products[i].name,
                 'product_id': products[i].id,
                 'product_uom_qty': qty,
                 'product_uom': products[i].uom_id.id,

@@ -56,7 +56,7 @@
             <xpath expr="//sheet//field[@name='origin']" position="attributes">
                 <attribute name="readonly">state in ['cancel', 'done'] or luumos_jtl_sync</attribute>
             </xpath>
-            <xpath expr="//notebook/page[@name='operations']/field[@name='move_ids_without_package']" position="attributes">
+            <xpath expr="//notebook/page[@name='operations']/field[@name='move_ids']" position="attributes">
                 <attribute name="readonly">state == 'done' and is_locked or luumos_jtl_sync</attribute>
             </xpath>
             <xpath expr="//notebook/page[@name='extra']//field[@name='move_type']" position="attributes">
@@ -71,7 +71,7 @@
              <xpath expr="//notebook/page[@name='extra']//group[1]//group[1]" position="inside">
                 <field name="luumos_jtl_pricelist_id" readonly="state in ['cancel', 'done'] or luumos_jtl_sync" invisible="picking_type_code != 'internal'"/>
             </xpath>
-            <xpath expr="//notebook/page[@name='operations']/field[@name='move_ids_without_package']/list" position="inside">
+            <xpath expr="//notebook/page[@name='operations']/field[@name='move_ids']/list" position="inside">
                 <field name="luumos_jtl_internal_unit_price" readonly="1" optional="hide"/>
             </xpath>
         </field>

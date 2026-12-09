@@ -89,7 +89,6 @@ class TestSupplierInboundBatches(TransactionCase):
             'location_id': self.supplier_loc.id,
             'location_dest_id': self.stock_loc.id,
             'move_ids': [(0, 0, {
-                'name': product.name,
                 'product_id': product.id,
                 'product_uom_qty': qty,
                 'product_uom': product.uom_id.id,

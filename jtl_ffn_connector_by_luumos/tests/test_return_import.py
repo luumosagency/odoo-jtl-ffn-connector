@@ -103,7 +103,7 @@ class JtlReturnImportCase(TransactionCase):
         cls.partner = env['res.partner'].create({'name': 'Return Customer'})
         cls.cc_user = env['res.users'].create({
             'name': 'Customer Care', 'login': 'cc_test_jtl_returns',
-            'groups_id': [(6, 0, [env.ref('base.group_user').id])],
+            'group_ids': [(6, 0, [env.ref('base.group_user').id])],
         })
         cls.Line = env['luumos.jtl.return.data.queue.line']
         cls.Picking = env['stock.picking']
@@ -383,7 +383,6 @@ class TestJtlReturnImport(JtlReturnImportCase):
             'partner_id': self.partner.id,
         })
         Move.create({
-            'name': self.product.name,
             'product_id': self.product.id,
             'product_uom_qty': 3,
             'picking_id': receipt.id,

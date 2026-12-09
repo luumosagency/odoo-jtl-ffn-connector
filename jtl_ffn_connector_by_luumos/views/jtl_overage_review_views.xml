@@ -43,7 +43,7 @@
                 <filter name="pending" string="To Review" domain="[('luumos_jtl_overage_review', '=', 'pending')]"/>
                 <filter name="attached" string="Attached to PO" domain="[('luumos_jtl_overage_review', '=', 'attached')]"/>
                 <filter name="kept" string="Kept as Adjustment" domain="[('luumos_jtl_overage_review', '=', 'kept')]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="group_supplier" string="Supplier" context="{'group_by': 'luumos_jtl_overage_supplier_id'}"/>
                     <filter name="group_batch" string="JTL Batch" context="{'group_by': 'luumos_jtl_overage_batch_id'}"/>
                     <filter name="group_review" string="Review" context="{'group_by': 'luumos_jtl_overage_review'}"/>

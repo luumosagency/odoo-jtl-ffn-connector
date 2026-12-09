@@ -63,7 +63,7 @@
                 <separator/>
                 <filter string="Imports" domain="[('type', '=', 'import')]" name="filter_imports"/>
                 <filter string="Exports" domain="[('type', '=', 'export')]" name="filter_exports"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter string="Sync Types" name="sync_types" context="{'group_by': 'jtl_sync_type'}"/>
                     <filter string="Models" name="models" context="{'group_by': 'model_id'}"/>
                 </group>

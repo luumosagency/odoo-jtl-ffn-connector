@@ -81,11 +81,10 @@ class JTLInboundBatch(models.Model):
 
     _JTL_FINAL_STATUSES = ('Receipted', 'Closed')
 
-    _sql_constraints = [
-        ('unique_supplier_night_instance',
-         'UNIQUE(supplier_id, night_date, jtl_instance_id)',
-         'Only one JTL inbound batch per supplier per night per JTL instance.'),
-    ]
+    _unique_supplier_night_instance = models.Constraint(
+        'UNIQUE(supplier_id, night_date, jtl_instance_id)',
+        'Only one JTL inbound batch per supplier per night per JTL instance.',
+    )
 
     @api.depends('picking_ids')
     def _compute_picking_count(self):
@@ -305,7 +304,6 @@ class JTLInboundBatch(models.Model):
                     f"{self.merchant_inbound_number}; no overage move created.")
                 continue
             moves.append((0, 0, {
-                'name': product.display_name,
                 'product_id': product.id,
                 'product_uom_qty': qty,
                 'product_uom': product.uom_id.id,

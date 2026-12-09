@@ -1,6 +1,6 @@
 # JTL Fulfillment Network Connector for Odoo, by Luumos
 
-An open-source connector between **Odoo 18** and the **JTL Fulfillment
+An open-source connector between **Odoo 19** and the **JTL Fulfillment
 Network (FFN)**: products, deliveries, purchase receipts, stock and customer
 returns kept in step between Odoo and your JTL fulfiller.
 
@@ -56,7 +56,7 @@ to your business? See [Work with Luumos](#work-with-luumos).
 
 Each Odoo version has its own branch: [`18.0`](https://github.com/luumosagency/odoo-jtl-ffn-connector/tree/18.0), [`19.0`](https://github.com/luumosagency/odoo-jtl-ffn-connector/tree/19.0) and [`20.0`](https://github.com/luumosagency/odoo-jtl-ffn-connector/tree/20.0). Use the branch that matches your Odoo.
 
-- Odoo 18.0 (Community or Enterprise) with Sales, Purchase, Inventory,
+- Odoo 19.0 (Community or Enterprise) with Sales, Purchase, Inventory,
   Invoicing and Project
 - Python packages `requests` and `xlsxwriter`
 - A JTL FFN merchant account and an app registered in the JTL customer centre

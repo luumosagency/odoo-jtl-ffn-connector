@@ -61,7 +61,7 @@
                 <field name="status_code"/>
                 <filter name="failed" string="Failed" domain="[('success', '=', False)]"/>
                 <filter name="successful" string="Successful" domain="[('success', '=', True)]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="group_operation" string="Operation" context="{'group_by': 'operation'}"/>
                     <filter name="group_method" string="Method" context="{'group_by': 'http_method'}"/>
                     <filter name="group_success" string="Success" context="{'group_by': 'success'}"/>

@@ -141,7 +141,7 @@ class JTLOutboundDataQueueLine(models.Model):
         partner = picking.partner_id
         source_currency = picking.sale_id.pricelist_id.currency_id
         if not source_currency:
-            source_currency = picking.move_ids_without_package.sale_line_id.mapped('currency_id')
+            source_currency = picking.move_ids.sale_line_id.mapped('currency_id')
             if source_currency:
                 source_currency = source_currency[0]
         if not source_currency and picking.picking_type_code != 'internal':
@@ -214,13 +214,13 @@ class JTLOutboundDataQueueLine(models.Model):
             "extraLine": partner.street2 or "",
             "extraAddressLine": partner.street2 or "",
             "state": partner.state_id.name if partner.state_id else "",
-            "mobile": partner.mobile or "",
+            "mobile": "",
         }
 
         # Items
         _logger.info(f"Started preparing items for outbound sync!")
         items = []
-        for i, move in enumerate(picking.move_ids_without_package):
+        for i, move in enumerate(picking.move_ids):
             if not move.product_uom_qty or move.product_uom_qty <= 0:
                 continue
             product = move.product_id
@@ -424,7 +424,7 @@ class JTLOutboundDataQueueLine(models.Model):
                     failed_logs |= log
                     continue
 
-                missing_products = picking.move_ids_without_package.filtered(
+                missing_products = picking.move_ids.filtered(
                     lambda m: not m.product_id.luumos_jtl_external_id)
                 if missing_products:
                     missing_names = ', '.join(
@@ -575,7 +575,7 @@ class JTLOutboundDataQueueLine(models.Model):
                                 error_metadata = res.get('errorMetaData', {}) or {}
                                 jfsku = error_metadata.get('Jfsku')
                                 warehouse_id = error_metadata.get('WarehouseId')
-                                products = picking.move_ids_without_package.product_id
+                                products = picking.move_ids.product_id
                                 if jfsku:
                                     products = products.filtered(lambda p: p.luumos_jtl_external_id == jfsku) or products
                                 skip_process = picking.picking_type_code == 'internal' and len(products) > 1

@@ -32,7 +32,7 @@ class TestReturnToSenderTask(TransactionCase):
         params.set_param('jtl_ffn_connector_by_luumos.rts_stage_id', cls.open_stage.id)
         cls.cc_users = env['res.users'].create([{
             'name': 'CC %s RTS' % n, 'login': 'cc_%s_rts' % n,
-            'groups_id': [(6, 0, [env.ref('base.group_user').id])],
+            'group_ids': [(6, 0, [env.ref('base.group_user').id])],
         } for n in ('a', 'b')])
         params.set_param('jtl_ffn_connector_by_luumos.rts_user_ids',
                          ','.join(str(i) for i in cls.cc_users.ids))

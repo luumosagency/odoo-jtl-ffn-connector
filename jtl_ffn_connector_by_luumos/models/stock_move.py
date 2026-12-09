@@ -91,7 +91,7 @@ class StockMove(models.Model):
             move_discount = self._luumos_jtl_move_discount().get('discount_tax_excluded', 0.0)
             if move_discount and self.product_uom_qty:
                 source_price += move_discount / self.product_uom_qty
-            vat = max(sale_line.tax_id.mapped('amount')) if sale_line.tax_id else 0.0
+            vat = max(sale_line.tax_ids.mapped('amount')) if sale_line.tax_ids else 0.0
         else:
             # Internal transfer: custom pricelist, falling back to the sales price.
             source_price = 0.0
@@ -262,7 +262,7 @@ class StockMove(models.Model):
                 "%(line)s is not an open purchase order line of %(supplier)s for %(product)s.",
                 line=line.display_name, supplier=supplier.display_name,
                 product=self.product_id.display_name))
-        qty = self.product_uom._compute_quantity(self.quantity, line.product_uom)
+        qty = self.product_uom._compute_quantity(self.quantity, line.product_uom_id)
         order = line.order_id
         pickings_before = order.picking_ids
         self.sudo().write({'purchase_line_id': line.id})

@@ -81,7 +81,7 @@
         <field name="res_model">res.config.settings</field>
         <field name="view_mode">form</field>
         <field name="view_id" ref="view_jtl_ffn_config_settings"/>
-        <field name="target">inline</field>
+        <field name="target">current</field>
         <field name="context">{'module' : 'jtl_ffn_connector_by_luumos'}</field>
     </record>
     <!-- Menu items -->

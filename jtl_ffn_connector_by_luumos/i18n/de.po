@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 11:01+0000\n"
-"PO-Revision-Date: 2026-12-09 11:01+0000\n"
+"POT-Creation-Date: 2026-12-09 11:02+0000\n"
+"PO-Revision-Date: 2026-12-09 11:02+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -18,7 +18,7 @@ msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 msgid " — shipped in JTL but not validated (transfer not Ready)"
 msgstr " — in JTL versendet, aber nicht bestätigt (Transfer nicht „Bereit“)"
 
@@ -28,77 +28,77 @@ msgstr "# Transfers"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_move.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_move.py
 #, python-format
 msgid "%(line)s is not an open purchase order line of %(supplier)s for %(product)s."
 msgstr "%(line)s ist keine offene Bestellposition von %(supplier)s für %(product)s."
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 #, python-format
 msgid "%(name)s: already in picking at JTL (status %(status)s), use the return process."
 msgstr "%(name)s: wird bei JTL bereits kommissioniert (Status %(status)s), nutzen Sie den Retourenprozess."
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 #, python-format
 msgid "%(op)s cannot be run as %(dir)s."
 msgstr "%(op)s kann nicht als %(dir)s ausgeführt werden."
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 #, python-format
 msgid "%s already linked to %s"
 msgstr "%s ist bereits mit %s verknüpft"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 #, python-format
 msgid "%s has no jfsku — import the product first"
 msgstr "%s hat keine jfsku — importieren Sie zuerst das Produkt"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_move.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_move.py
 #, python-format
 msgid "%s is not awaiting overage review."
 msgstr "%s wartet nicht auf eine Prüfung der Mehrmenge."
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 #, python-format
 msgid "%s linked to jfsku %s"
 msgstr "%s mit jfsku %s verknüpft"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 #, python-format
 msgid "%s was never sent to JTL"
 msgstr "%s wurde nie an JTL gesendet"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 #, python-format
 msgid "%s: JTL %s, Odoo %s → %s"
 msgstr "%s: JTL %s, Odoo %s → %s"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 #, python-format
 msgid "%s: JTL could not be reached, try again later."
 msgstr "%s: JTL war nicht erreichbar, versuchen Sie es später erneut."
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 #, python-format
 msgid "%s: on hand %s → %s"
 msgstr "%s: Bestand %s → %s"
@@ -113,31 +113,52 @@ msgstr "<i class=\"fa fa-clock-o me-1\" title=\"JTL-Annahmeschluss\"/>"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py
 #, python-format
 msgid "<p><b>Reconciled from JTL</b> — inbound %(inbound)s is <b>%(status)s</b>.</p>"
 msgstr "<p><b>Von JTL abgeglichen</b> — Inbound %(inbound)s ist <b>%(status)s</b>.</p>"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_return_data_queue.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py
+#, python-format
+msgid "<p><i>Full report attached: %(name)s</i></p>"
+msgstr "<p><i>Vollständiger Bericht im Anhang: %(name)s</i></p>"
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_return_data_queue.py
 #, python-format
 msgid "<p>JTL return <b>%(ref)s</b> arrived at the fulfiller for order <b>%(order)s</b>, which was paid outside Odoo.</p><ul>%(items)s</ul><p>Gross amount of the returned lines: <b>%(amount)s %(currency)s</b>. Return: %(picking)s.</p><p>Refund the customer where they paid and let them know.</p>"
 msgstr "<p>JTL-Retoure <b>%(ref)s</b> ist beim Fulfiller für den Auftrag <b>%(order)s</b> eingetroffen, der außerhalb von Odoo bezahlt wurde.</p><ul>%(items)s</ul><p>Bruttobetrag der retournierten Positionen: <b>%(amount)s %(currency)s</b>. Retoure: %(picking)s.</p><p>Erstatten Sie dem Kunden den Betrag dort, wo er bezahlt hat, und informieren Sie ihn.</p>"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py
+#, python-format
+msgid "<p>JTL return import since <b>%(since)s</b>: %(fetched)s return(s) fetched over %(pages)s page(s) — %(imported)s imported, %(skipped)s already in Odoo, %(failed)s failed (see JTL log lines).</p>"
+msgstr "<p>JTL-Retourenimport seit <b>%(since)s</b>: %(fetched)s Retoure(n) über %(pages)s Seite(n) abgerufen — %(imported)s importiert, %(skipped)s bereits in Odoo, %(failed)s fehlgeschlagen (siehe JTL-Protokollzeilen).</p>"
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py
 #, python-format
 msgid "<p>Overage adjustment for JTL inbound <b>%(inbound)s</b> (%(number)s): units the fulfiller booked beyond the receipts of the batch. No purchase order behind this receipt; purchasing decides whether it belongs to one.</p>"
 msgstr "<p>Korrektur der Mehrmenge für JTL-Inbound <b>%(inbound)s</b> (%(number)s): Einheiten, die der Fulfiller über die Wareneingänge der Sammelanmeldung hinaus gebucht hat. Hinter diesem Wareneingang steht keine Bestellung; der Einkauf entscheidet, ob er zu einer gehört.</p>"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_return_data_queue.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_return_data_queue.py
 #, python-format
 msgid "<p>Return <b>%(picking)s</b> is booked, but no credit note covers:</p><ul>%(items)s</ul><p>Create the credit note for these lines.</p>"
 msgstr "<p>Retoure <b>%(picking)s</b> ist gebucht, aber keine Gutschrift deckt Folgendes ab:</p><ul>%(items)s</ul><p>Erstellen Sie die Gutschrift für diese Positionen.</p>"
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py
+#, python-format
+msgid "<p>Sent to JTL as <b>%(inbound)s</b>: %(pickings)s receipt(s), %(skus)s SKU(s), %(units)s units.</p>"
+msgstr "<p>An JTL gesendet als <b>%(inbound)s</b>: %(pickings)s Wareneingang/-eingänge, %(skus)s SKU(s), %(units)s Einheiten.</p>"
 
 #. module: jtl_ffn_connector_by_luumos
 msgid "<span class=\"o_stat_text\">Cancelled</span>"
@@ -237,7 +258,7 @@ msgstr "Alle Quelllagerorte"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py
 msgid "Announced"
 msgstr "Angemeldet"
 
@@ -259,7 +280,7 @@ msgstr "JTL-Mehrmenge einer Bestellung zuordnen"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_move.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_move.py
 msgid "Attach Overage to Purchase Order"
 msgstr "Mehrmenge einer Bestellung zuordnen"
 
@@ -313,7 +334,7 @@ msgstr "Bestandsabgleich automatisch anwenden"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py
 #, python-format
 msgid "Backorders (back in the pool): %(names)s"
 msgstr "Lieferrückstände (wieder im Pool): %(names)s"
@@ -340,14 +361,14 @@ msgstr "Abgebrochen"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_outbound_data_queue.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_outbound_data_queue.py
 #, python-format
 msgid "Cancelled before it was sent to JTL. Queue line %(queue)s cancelled."
 msgstr "Vor dem Senden an JTL abgebrochen. Warteschlangenzeile %(queue)s abgebrochen."
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 #, python-format
 msgid "Cancelling JTL outbound %(id)s failed: %(error)s. The delivery was not cancelled; try again later."
 msgstr "Abbrechen des JTL-Outbounds %(id)s fehlgeschlagen: %(error)s. Die Lieferung wurde nicht abgebrochen; versuchen Sie es später erneut."
@@ -358,9 +379,21 @@ msgstr "Mögliche Position"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_log_lines.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py
+msgid "Cannot apply reconcile — jtl_stock_location_id is not configured on the JTL Connector instance."
+msgstr "Abgleich kann nicht angewendet werden — jtl_stock_location_id ist auf der JTL-Konnektor-Instanz nicht eingerichtet."
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_log_lines.py
 msgid "Cannot find the record behind this log line."
 msgstr "Der Datensatz zu dieser Protokollzeile wurde nicht gefunden."
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py
+msgid "Cannot reconcile — jtl_stock_location_id is not configured on the JTL Connector instance."
+msgstr "Abgleich nicht möglich — jtl_stock_location_id ist auf der JTL-Konnektor-Instanz nicht eingerichtet."
 
 #. module: jtl_ffn_connector_by_luumos
 msgid "Carrier of the return label the fulfiller packed with the parcel."
@@ -436,7 +469,7 @@ msgstr "Konfiguration"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/purchase_order.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/purchase_order.py
 #, python-format
 msgid "Confirmed after today's %s cutoff: this order won't reach JTL tonight and ships to the fulfiller tomorrow evening."
 msgstr "Nach dem heutigen Annahmeschluss um %s bestätigt: Diese Bestellung erreicht JTL heute Nacht nicht mehr und geht erst morgen Abend an den Fulfiller."
@@ -455,7 +488,7 @@ msgstr "Kontakt"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 #, python-format
 msgid "Could not read JTL outbound %(id)s before cancelling (HTTP %(code)s). The delivery was not cancelled; try again later."
 msgstr "JTL-Outbound %(id)s konnte vor dem Abbrechen nicht gelesen werden (HTTP %(code)s). Die Lieferung wurde nicht abgebrochen; versuchen Sie es später erneut."
@@ -474,7 +507,7 @@ msgstr "Erstellt am"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 #, python-format
 msgid "Credit note %s is 0.00: the returned goods are covered by a free line, so nothing is refunded."
 msgstr "Gutschrift %s beträgt 0.00: Die retournierte Ware ist durch eine kostenlose Position gedeckt, daher wird nichts erstattet."
@@ -569,7 +602,7 @@ msgstr "Ziellagerort"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_internal_sync_mapping.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_internal_sync_mapping.py
 msgid "Destination Location is required unless 'All Destination Locations' is enabled."
 msgstr "Der Ziellagerort ist erforderlich, sofern „Alle Ziellagerorte“ nicht aktiviert ist."
 
@@ -619,9 +652,16 @@ msgstr "Endpunkt"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 msgid "Enter at least one id."
 msgstr "Geben Sie mindestens eine ID ein."
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py
+#, python-format
+msgid "Error while fetching fulfiller_id: %s"
+msgstr "Fehler beim Abrufen der fulfiller_id: %s"
 
 #. module: jtl_ffn_connector_by_luumos
 msgid "Every JTL API call is recorded here with timestamp, endpoint, and status."
@@ -673,7 +713,7 @@ msgstr "Fehlgeschlagen"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/product.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/product.py
 #, python-format
 msgid "Failed to fetch stock from JTL for %s: %s"
 msgstr "Bestand von JTL für %s konnte nicht abgerufen werden: %s"
@@ -709,10 +749,6 @@ msgstr "Fulfiller-ID"
 #. module: jtl_ffn_connector_by_luumos
 msgid "Gets the To-Do activity on the sale order when an imported JTL return belongs to an order paid outside Odoo (a marketplace order, for example): the refund has to be done there and the customer informed. Empty = the user running the import."
 msgstr "Erhält die To-Do-Aktivität am Verkaufsauftrag, wenn eine importierte JTL-Retoure zu einem außerhalb von Odoo bezahlten Auftrag gehört (z. B. einem Marktplatzauftrag): Die Erstattung muss dort erfolgen und der Kunde informiert werden. Leer = der Benutzer, der den Import ausführt."
-
-#. module: jtl_ffn_connector_by_luumos
-msgid "Group By"
-msgstr "Gruppieren nach"
 
 #. module: jtl_ffn_connector_by_luumos
 msgid "HH:MM. Purchase orders of suppliers on aggregated nightly handling that are confirmed after this local time show a warning: they will not reach JTL tonight. Confirmation is never blocked."
@@ -896,7 +932,7 @@ msgstr "Ist ein Follower"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/purchase_order.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/purchase_order.py
 #, python-format
 msgid "It is past today's %(cutoff)s cutoff (%(tz)s): an order confirmed now won't reach JTL tonight and ships to the fulfiller tomorrow evening."
 msgstr "Der heutige Annahmeschluss um %(cutoff)s (%(tz)s) ist überschritten: Eine jetzt bestätigte Bestellung erreicht JTL heute Nacht nicht mehr und wird erst morgen Abend an den Fulfiller übermittelt."
@@ -904,6 +940,13 @@ msgstr "Der heutige Annahmeschluss um %(cutoff)s (%(tz)s) ist überschritten: Ei
 #. module: jtl_ffn_connector_by_luumos
 msgid "JTL"
 msgstr "JTL"
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py
+#, python-format
+msgid "JTL API call failed. Reason: %s"
+msgstr "JTL-API-Aufruf fehlgeschlagen. Grund: %s"
 
 #. module: jtl_ffn_connector_by_luumos
 msgid "JTL Alert Configuration"
@@ -952,6 +995,10 @@ msgstr "Externe JTL-ID"
 #. module: jtl_ffn_connector_by_luumos
 msgid "JTL FFN"
 msgstr "JTL FFN"
+
+#. module: jtl_ffn_connector_by_luumos
+msgid "JTL FFN Connector"
+msgstr "JTL-FFN-Konnektor"
 
 #. module: jtl_ffn_connector_by_luumos
 msgid "JTL FFN Inbound"
@@ -1087,7 +1134,13 @@ msgstr "JTL-Retourengrund"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/product.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py
+msgid "JTL Scrap Stock"
+msgstr "JTL-Ausschussbestand"
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/product.py
 msgid "JTL Scrap Sync (Manual)"
 msgstr "JTL-Ausschuss-Synchronisierung (manuell)"
 
@@ -1133,14 +1186,14 @@ msgstr "JTL-Lager-ID"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 #, python-format
 msgid "JTL accepted the cancellation of outbound %(id)s but its status could not be read back (HTTP %(code)s). The delivery was not cancelled; try again later."
 msgstr "JTL hat die Stornierung von Outbound %(id)s angenommen, aber dessen Status konnte nicht zurückgelesen werden (HTTP %(code)s). Die Lieferung wurde nicht storniert; versuchen Sie es später erneut."
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 #, python-format
 msgid "JTL accepted the cancellation of outbound %(id)s but still reports %(status)s. Use the return process."
 msgstr "JTL hat die Stornierung von Outbound %(id)s angenommen, meldet aber weiterhin %(status)s. Verwenden Sie den Retourenprozess."
@@ -1151,14 +1204,36 @@ msgstr "JTL-createdAt der neuesten Retoure, die der Import JTL -> Odoo verarbeit
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 #, python-format
 msgid "JTL did not answer the cancellation of outbound %(id)s (HTTP %(code)s). The delivery was not cancelled; try again later."
 msgstr "JTL hat auf die Stornierung von Outbound %(id)s nicht geantwortet (HTTP %(code)s). Die Lieferung wurde nicht storniert; versuchen Sie es später erneut."
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py
+#, python-format
+msgid ""
+"JTL did not return the outbounds (HTTP %(status)s):\n"
+"%(body)s"
+msgstr ""
+"JTL hat die Outbounds nicht geliefert (HTTP %(status)s):\n"
+"%(body)s"
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py
+#, python-format
+msgid ""
+"JTL did not return the returns (HTTP %(status)s):\n"
+"%(body)s"
+msgstr ""
+"JTL hat die Retouren nicht geliefert (HTTP %(status)s):\n"
+"%(body)s"
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 #, python-format
 msgid "JTL does not know outbound %s: nothing to cancel there."
 msgstr "JTL kennt Outbound %s nicht: Dort gibt es nichts zu stornieren."
@@ -1173,14 +1248,14 @@ msgstr "JTL-Objekt-ID (jfsku für Produkte/Bestand; outboundId / inboundId / ret
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 #, python-format
 msgid "JTL outbound %(id)s cancelled at the fulfiller (was %(status)s)."
 msgstr "JTL-Outbound %(id)s beim Fulfiller storniert (vorher %(status)s)."
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 #, python-format
 msgid "JTL outbound %(id)s is already %(status)s at the fulfiller, so it cannot be cancelled. Use the return process."
 msgstr "JTL-Outbound %(id)s hat beim Fulfiller bereits den Status %(status)s und kann daher nicht storniert werden. Verwenden Sie den Retourenprozess."
@@ -1191,27 +1266,27 @@ msgstr "JTL hat das Refresh-Token abgelehnt: Die Instanz muss neu autorisiert we
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 #, python-format
 msgid "JTL refused to cancel outbound %(id)s (HTTP %(code)s): %(answer)s. Use the return process."
 msgstr "JTL hat die Stornierung von Outbound %(id)s abgelehnt (HTTP %(code)s): %(answer)s. Verwenden Sie den Retourenprozess."
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 #, python-format
 msgid "JTL return credit note %s created and posted."
 msgstr "Gutschrift %s für JTL-Retoure erstellt und gebucht."
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_stock_data_queue.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_stock_data_queue.py
 msgid "JTL stock location not configured on the instance."
 msgstr "JTL-Lagerort ist in der Instanz nicht konfiguriert."
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py
 msgid "JTL token"
 msgstr "JTL-Token"
 
@@ -1517,28 +1592,28 @@ msgstr "Manueller Nachimport für den Retourenimport JTL -> Odoo. Gleicher Ablau
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 #, python-format
 msgid "Manual operation — %(op)s %(dir)s: %(counts)s"
 msgstr "Manueller Vorgang — %(op)s %(dir)s: %(counts)s"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 #, python-format
 msgid "Marketplace return: no marketplace journal could be resolved for credit note %s (the invoice carries no reconciled payment and the JTL connector has no fallback refund journal). The credit note stays open: register the refund payment by hand, then refund the customer on the marketplace."
 msgstr "Marktplatz-Retoure: Für die Gutschrift %s konnte kein Marktplatz-Journal ermittelt werden (die Rechnung hat keine abgeglichene Zahlung und der JTL-Konnektor hat kein Ersatz-Erstattungsjournal). Die Gutschrift bleibt offen: Erfassen Sie die Erstattungszahlung manuell und erstatten Sie dann dem Kunden den Betrag auf dem Marktplatz."
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 #, python-format
 msgid "Marketplace return: refund payment %(payment)s registered on %(journal)s, but that journal's outbound payment method has no outstanding account, so no journal entry was created and credit note %(note)s could not be reconciled. Reconcile it by hand, then refund the customer on the marketplace."
 msgstr "Marktplatz-Retoure: Erstattungszahlung %(payment)s in %(journal)s erfasst, aber die ausgehende Zahlungsmethode dieses Journals hat kein Konto für offene Posten. Daher wurde keine Buchung erstellt und die Gutschrift %(note)s konnte nicht abgeglichen werden. Gleichen Sie sie manuell ab und erstatten Sie dann dem Kunden den Betrag auf dem Marktplatz."
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 #, python-format
 msgid "Marketplace return: refund payment %(payment)s registered on %(journal)s; refund the customer on the marketplace."
 msgstr "Marktplatz-Retoure: Erstattungszahlung %(payment)s in %(journal)s erfasst; erstatten Sie dem Kunden den Betrag auf dem Marktplatz."
@@ -1628,6 +1703,12 @@ msgid "Nightly inbound batch whose reconciliation booked this overage."
 msgstr "Nächtliche Inbound-Sammelanmeldung, deren Abgleich diese Mehrmenge gebucht hat."
 
 #. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py
+msgid "Nightly inbound batches"
+msgstr "Nächtliche Inbound-Sammelanmeldungen"
+
+#. module: jtl_ffn_connector_by_luumos
 msgid "Nightly per-supplier JTL batch this picking was included in under the aggregated inbound handling mode. Blank for pickings handled via the legacy 1:1 flow."
 msgstr "Nächtliche JTL-Sammelanmeldung pro Lieferant, in die dieser Transfer im aggregierten Inbound-Modus aufgenommen wurde. Leer bei Transfers, die über den bisherigen 1:1-Ablauf verarbeitet wurden."
 
@@ -1661,7 +1742,7 @@ msgstr "Keine Bestands-Warteschlangen"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 msgid "No active JTL connector found."
 msgstr "Kein aktiver JTL-Konnektor gefunden."
 
@@ -1679,7 +1760,7 @@ msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_outbound_data_queue.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_outbound_data_queue.py
 #, python-format
 msgid "No longer Ready (now %(state)s) before it was sent to JTL. Queue line %(queue)s cancelled; the delivery is queued again once it is Ready."
 msgstr "Nicht mehr bereit (jetzt %(state)s), bevor die Lieferung an JTL gesendet wurde. Warteschlangenzeile %(queue)s abgebrochen; die Lieferung wird erneut eingereiht, sobald sie bereit ist."
@@ -1694,19 +1775,19 @@ msgstr "Keine Retouren-Warteschlangen"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 msgid "None of the selected transfers uses an operation type set up on the JTL connector."
 msgstr "Keiner der ausgewählten Transfers verwendet einen im JTL-Konnektor eingerichteten Vorgangstyp."
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 msgid "Not cancelled at JTL"
 msgstr "Bei JTL nicht storniert"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py
 #, python-format
 msgid "Nothing received, back in the pool: %(names)s"
 msgstr "Nichts erhalten, zurück im Pool: %(names)s"
@@ -1881,7 +1962,7 @@ msgstr "Bei JTL mehr erhalten"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py
 msgid "Overage"
 msgstr "Mehrmenge"
 
@@ -1903,7 +1984,7 @@ msgstr "Mehrmengen-Prüfung"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py
 #, python-format
 msgid "Overage adjustment: %(names)s"
 msgstr "Mehrmengen-Korrektur: %(names)s"
@@ -1926,7 +2007,7 @@ msgstr "Teilweise erledigt"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_overage_attach_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_overage_attach_wizard.py
 #, python-format
 msgid "Pick a confirmed purchase order line of %(supplier)s for %(product)s."
 msgstr "Wählen Sie eine bestätigte Bestellzeile von %(supplier)s für %(product)s."
@@ -2049,7 +2130,7 @@ msgstr "Wareneingang, den der nächtliche Leselauf für Einheiten erstellt, die 
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py
 msgid "Received"
 msgstr "Erhalten"
 
@@ -2067,7 +2148,7 @@ msgstr "Bestand abgleichen — Probelauf (nur Bericht)"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py
 msgid "Reconcile from JTL"
 msgstr "Von JTL abgleichen"
 
@@ -2084,12 +2165,19 @@ msgid "Reconciled"
 msgstr "Abgeglichen"
 
 #. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py
+#, python-format
+msgid "Reconciled %(rec)s, sent %(sent)s, skipped %(skipped)s, failed %(failed)s. Details are in the chatter."
+msgstr "%(rec)s abgeglichen, %(sent)s gesendet, %(skipped)s übersprungen, %(failed)s fehlgeschlagen. Details im Chatter."
+
+#. module: jtl_ffn_connector_by_luumos
 msgid "Reconciled On"
 msgstr "Abgeglichen am"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py
 msgid "Reconciled from JTL."
 msgstr "Von JTL abgeglichen."
 
@@ -2199,7 +2287,7 @@ msgstr "Auslösestatus Retoure"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/sale_order.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/sale_order.py
 #, python-format
 msgid "Return of %(qty)s × %(product)s%(source)s credited from line \"%(credit)s\" instead of \"%(shipped)s\"."
 msgstr "Retoure von %(qty)s × %(product)s%(source)s wurde von Zeile „%(credit)s“ statt „%(shipped)s“ gutgeschrieben."
@@ -2214,7 +2302,7 @@ msgstr "Retourengrund, den der Fulfiller für diese Retourenzeile gemeldet hat."
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_return_data_queue.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_return_data_queue.py
 msgid "Return received: refund where the customer paid and inform them"
 msgstr "Retoure eingegangen: dort erstatten, wo der Kunde bezahlt hat, und ihn informieren"
 
@@ -2320,13 +2408,13 @@ msgstr "Ausschusslagerort"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 msgid "Select at least one product."
 msgstr "Wählen Sie mindestens ein Produkt aus."
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 msgid "Select at least one transfer."
 msgstr "Wählen Sie mindestens einen Transfer aus."
 
@@ -2357,6 +2445,12 @@ msgstr "Nächtliche Inbound-Sammelanmeldungen jetzt senden"
 #. module: jtl_ffn_connector_by_luumos
 msgid "Sequence"
 msgstr "Sequenz"
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py
+msgid "Set \"Fetch Returns Since\" first."
+msgstr "Legen Sie zuerst „Retouren abrufen ab“ fest."
 
 #. module: jtl_ffn_connector_by_luumos
 msgid "Set To Complete"
@@ -2408,7 +2502,7 @@ msgstr "Quelllagerort"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_internal_sync_mapping.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_internal_sync_mapping.py
 msgid "Source Location is required unless 'All Source Locations' is enabled."
 msgstr "Der Quelllagerort ist erforderlich, sofern „Alle Quelllagerorte“ nicht aktiviert ist."
 
@@ -2578,14 +2672,14 @@ msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/sale_order_line.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/sale_order_line.py
 #, python-format
 msgid "The order changed but JTL outbound %s could not be cancelled, so JTL still has the old quantities. Check it with the fulfiller."
 msgstr "Der Auftrag wurde geändert, aber das JTL-Outbound %s konnte nicht storniert werden, daher hat JTL noch die alten Mengen. Klären Sie dies mit dem Fulfiller."
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/stock_picking.py
 #, python-format
 msgid "The order changed: JTL outbound %s was cancelled and the delivery is sent to JTL again with the remaining lines on the next outbound sync."
 msgstr "Der Auftrag wurde geändert: Das JTL-Outbound %s wurde storniert und die Lieferung wird bei der nächsten Outbound-Synchronisierung mit den verbleibenden Zeilen erneut an JTL gesendet."
@@ -2654,14 +2748,14 @@ msgstr "Token-Aktualisierung"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py
 #, python-format
 msgid "Token refresh failed: %s"
 msgstr "Token-Aktualisierung fehlgeschlagen: %s"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py
 msgid "Token refreshed."
 msgstr "Token aktualisiert."
 
@@ -2698,6 +2792,10 @@ msgid "Type of the exception activity on record."
 msgstr "Typ der Ausnahmeaktivität im Datensatz."
 
 #. module: jtl_ffn_connector_by_luumos
+msgid "Unit"
+msgstr "Einheit"
+
+#. module: jtl_ffn_connector_by_luumos
 msgid "Unit price used for internal transfers, based on the selected pricelist or fallback to sales price."
 msgstr "Stückpreis für interne Transfers, basierend auf der gewählten Preisliste oder ersatzweise auf dem Verkaufspreis."
 
@@ -2716,12 +2814,37 @@ msgstr ""
 "                oder behalten Sie sie als Anpassung ohne Rechnung."
 
 #. module: jtl_ffn_connector_by_luumos
-msgid "UoM"
-msgstr "ME"
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py
+#, python-format
+msgid "Unsupported HTTP method: %s"
+msgstr "Nicht unterstützte HTTP-Methode: %s"
 
 #. module: jtl_ffn_connector_by_luumos
 msgid "Update JTL Auto Sync"
 msgstr "JTL-Auto-Synchronisierung aktualisieren"
+
+#. module: jtl_ffn_connector_by_luumos
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"            #tags Set tags on the task\n"
+"            @user Assign the task to a user\n"
+"            ! Set the task a medium priority\n"
+"            !! Set the task a high priority\n"
+"            !!! Set the task a urgent priority\n"
+"\n"
+"            Make sure to use the right format and order e.g. Improve the configuration screen #feature #v16 @Mitchell !"
+msgstr ""
+"Verwenden Sie diese Schlüsselwörter im Titel, um neue Aufgaben festzulegen:\n"
+"\n"
+"            #tags Stichwörter für die Aufgabe festlegen\n"
+"            @user Die Aufgabe einem Benutzer zuweisen\n"
+"            ! Der Aufgabe mittlere Priorität geben\n"
+"            !! Der Aufgabe hohe Priorität geben\n"
+"            !!! Der Aufgabe dringende Priorität geben\n"
+"\n"
+"            Achten Sie auf das richtige Format und die Reihenfolge, z. B. Konfigurationsbildschirm verbessern #feature #v16 @Mitchell !"
 
 #. module: jtl_ffn_connector_by_luumos
 msgid "Users assigned to every Return to sender task."
@@ -2741,7 +2864,7 @@ msgstr "MwSt.-Satz, der zuletzt zusammen mit dem Stückpreis an JTL gesendet wur
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_outbound_data_queue.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_outbound_data_queue.py
 #, python-format
 msgid "Validated in Odoo before it was sent to JTL: nothing was sent to the fulfiller. Queue line %(queue)s cancelled."
 msgstr "In Odoo validiert, bevor es an JTL gesendet wurde: An den Fulfiller wurde nichts gesendet. Warteschlangenzeile %(queue)s abgebrochen."
@@ -2752,7 +2875,7 @@ msgstr "Validierter Wareneingang für Einheiten, die JTL über die in den Transf
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_inbound_batch.py
 #, python-format
 msgid "Validated: %(names)s"
 msgstr "Validiert: %(names)s"
@@ -2835,7 +2958,7 @@ msgstr "action_sweep_stale_stock ruft den JTL-Bestand für Produkte erneut ab, d
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 #, python-format
 msgid "already in Odoo as %s (%s)"
 msgstr "bereits in Odoo als %s (%s)"
@@ -2850,40 +2973,40 @@ msgstr "https://your-odoo.example.com/luumos_jtl/oauth/callback"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 msgid "import failed"
 msgstr "Import fehlgeschlagen"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 #, python-format
 msgid "jfsku %s has no Odoo product with SKU %s"
 msgstr "jfsku %s hat kein Odoo-Produkt mit SKU %s"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 #, python-format
 msgid "no %s transfer in Odoo for this id or name"
 msgstr "kein %s-Transfer in Odoo für diese ID oder diesen Namen"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 msgid "no product with this jfsku or SKU"
 msgstr "kein Produkt mit dieser jfsku oder SKU"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 #, python-format
 msgid "not a JTL %s transfer"
 msgstr "kein JTL-%s-Transfer"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 msgid "not found in JTL"
 msgstr "nicht in JTL gefunden"
 
@@ -2893,7 +3016,7 @@ msgstr "ops@example.com, inbound-list@example.com"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 msgid "queued — check the queue log"
 msgstr "in Warteschlange – siehe Warteschlangenprotokoll"
 
@@ -2903,109 +3026,8 @@ msgstr "returntosender"
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
+#: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py
 #, python-format
 msgid "status refreshed on %s (JTL: %s, Odoo: %s)"
 msgstr "Status von %s aktualisiert (JTL: %s, Odoo: %s)"
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-#, python-format
-msgid "<p><i>Full report attached: %(name)s</i></p>"
-msgstr "<p><i>Vollständiger Bericht im Anhang: %(name)s</i></p>"
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-#, python-format
-msgid "<p>JTL return import since <b>%(since)s</b>: %(fetched)s return(s) fetched over %(pages)s page(s) — %(imported)s imported, %(skipped)s already in Odoo, %(failed)s failed (see JTL log lines).</p>"
-msgstr "<p>JTL-Retourenimport seit <b>%(since)s</b>: %(fetched)s Retoure(n) über %(pages)s Seite(n) abgerufen — %(imported)s importiert, %(skipped)s bereits in Odoo, %(failed)s fehlgeschlagen (siehe JTL-Protokollzeilen).</p>"
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-#, python-format
-msgid "<p>Sent to JTL as <b>%(inbound)s</b>: %(pickings)s receipt(s), %(skus)s SKU(s), %(units)s units.</p>"
-msgstr "<p>An JTL gesendet als <b>%(inbound)s</b>: %(pickings)s Wareneingang/-eingänge, %(skus)s SKU(s), %(units)s Einheiten.</p>"
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-msgid "Cannot apply reconcile — jtl_stock_location_id is not configured on the JTL Connector instance."
-msgstr "Abgleich kann nicht angewendet werden — jtl_stock_location_id ist auf der JTL-Konnektor-Instanz nicht eingerichtet."
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-msgid "Cannot reconcile — jtl_stock_location_id is not configured on the JTL Connector instance."
-msgstr "Abgleich nicht möglich — jtl_stock_location_id ist auf der JTL-Konnektor-Instanz nicht eingerichtet."
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-#, python-format
-msgid "Error while fetching fulfiller_id: %s"
-msgstr "Fehler beim Abrufen der fulfiller_id: %s"
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-#, python-format
-msgid "JTL API call failed. Reason: %s"
-msgstr "JTL-API-Aufruf fehlgeschlagen. Grund: %s"
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-msgid "JTL Scrap Stock"
-msgstr "JTL-Ausschussbestand"
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-#, python-format
-msgid ""
-"JTL did not return the outbounds (HTTP %(status)s):\n"
-"%(body)s"
-msgstr ""
-"JTL hat die Outbounds nicht geliefert (HTTP %(status)s):\n"
-"%(body)s"
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-#, python-format
-msgid ""
-"JTL did not return the returns (HTTP %(status)s):\n"
-"%(body)s"
-msgstr ""
-"JTL hat die Retouren nicht geliefert (HTTP %(status)s):\n"
-"%(body)s"
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/tests/test_supplier_inbound_batches.py:0
-msgid "Nightly inbound batches"
-msgstr "Nächtliche Inbound-Sammelanmeldungen"
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-#, python-format
-msgid "Reconciled %(rec)s, sent %(sent)s, skipped %(skipped)s, failed %(failed)s. Details are in the chatter."
-msgstr "%(rec)s abgeglichen, %(sent)s gesendet, %(skipped)s übersprungen, %(failed)s fehlgeschlagen. Details im Chatter."
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-msgid "Set \"Fetch Returns Since\" first."
-msgstr "Legen Sie zuerst „Retouren abrufen ab“ fest."
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-#, python-format
-msgid "Unsupported HTTP method: %s"
-msgstr "Nicht unterstützte HTTP-Methode: %s"
 

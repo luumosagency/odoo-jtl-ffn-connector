@@ -86,7 +86,7 @@
                 <field name="jtl_inbound_id"/>
                 <filter string="Reconciled" name="reconciled" domain="[('reconciled','=',True)]"/>
                 <filter string="Open" name="open" domain="[('reconciled','=',False)]"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter string="Supplier" name="group_supplier" context="{'group_by': 'supplier_id'}"/>
                     <filter string="Night Date" name="group_night_date" context="{'group_by': 'night_date'}"/>
                     <filter string="JTL Instance" name="group_instance" context="{'group_by': 'jtl_instance_id'}"/>

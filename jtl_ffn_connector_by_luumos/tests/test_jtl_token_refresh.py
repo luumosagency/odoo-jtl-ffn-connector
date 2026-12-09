@@ -34,8 +34,8 @@ class TestJtlTokenRefresh(TransactionCase):
         super().setUpClass()
         # The refresh runs in its own cursor; in test mode that cursor
         # shares the test transaction.
-        cls.registry.enter_test_mode(cls.cr)
-        cls.addClassCleanup(cls.registry.leave_test_mode)
+        if not cls._registry_patched:
+            cls.registry_enter_test_mode_cls()
         env = cls.env
         env['luumos.jtl.connector'].search([]).write({'active': False})
         cls.alert_user = env['res.users'].create({

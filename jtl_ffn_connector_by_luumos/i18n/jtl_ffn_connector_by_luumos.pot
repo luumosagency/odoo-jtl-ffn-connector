@@ -4,10 +4,10 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0\n"
+"Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 11:01+0000\n"
-"PO-Revision-Date: 2026-12-09 11:01+0000\n"
+"POT-Creation-Date: 2026-12-09 11:02+0000\n"
+"PO-Revision-Date: 2026-12-09 11:02+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -116,6 +116,12 @@ msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
+msgid "<p><i>Full report attached: %(name)s</i></p>"
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
 #: code:addons/jtl_ffn_connector_by_luumos/models/jtl_return_data_queue.py:0
 msgid ""
 "<p>JTL return <b>%(ref)s</b> arrived at the fulfiller for order "
@@ -123,6 +129,15 @@ msgid ""
 " amount of the returned lines: <b>%(amount)s %(currency)s</b>. Return: "
 "%(picking)s.</p><p>Refund the customer where they paid and let them "
 "know.</p>"
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
+msgid ""
+"<p>JTL return import since <b>%(since)s</b>: %(fetched)s return(s) fetched "
+"over %(pages)s page(s) — %(imported)s imported, %(skipped)s already in Odoo,"
+" %(failed)s failed (see JTL log lines).</p>"
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
@@ -140,6 +155,14 @@ msgstr ""
 msgid ""
 "<p>Return <b>%(picking)s</b> is booked, but no credit note "
 "covers:</p><ul>%(items)s</ul><p>Create the credit note for these lines.</p>"
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
+msgid ""
+"<p>Sent to JTL as <b>%(inbound)s</b>: %(pickings)s receipt(s), %(skus)s "
+"SKU(s), %(units)s units.</p>"
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
@@ -492,8 +515,24 @@ msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
+msgid ""
+"Cannot apply reconcile — jtl_stock_location_id is not configured on the JTL "
+"Connector instance."
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
 #: code:addons/jtl_ffn_connector_by_luumos/models/jtl_log_lines.py:0
 msgid "Cannot find the record behind this log line."
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
+msgid ""
+"Cannot reconcile — jtl_stock_location_id is not configured on the JTL "
+"Connector instance."
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
@@ -861,6 +900,7 @@ msgid "Discuss Alerts"
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_delivery_carrier__display_name
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_alert_config__display_name
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_connector__display_name
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_connector_token__display_name
@@ -880,6 +920,17 @@ msgstr ""
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_return_data_queue_line__display_name
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_stock_data_queue__display_name
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_stock_data_queue_line__display_name
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_product_product__display_name
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_project_task__display_name
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_res_partner__display_name
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_sale_order__display_name
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_stock_move__display_name
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_stock_move_line__display_name
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_stock_picking__display_name
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_stock_warehouse__display_name
 msgid "Display Name"
 msgstr ""
 
@@ -958,6 +1009,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
 msgid "Enter at least one id."
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
+msgid "Error while fetching fulfiller_id: %s"
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
@@ -1126,19 +1183,6 @@ msgid ""
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
-#: model_terms:ir.ui.view,arch_db:jtl_ffn_connector_by_luumos.jtl_execution_log_view_search
-#: model_terms:ir.ui.view,arch_db:jtl_ffn_connector_by_luumos.jtl_inbound_data_queue_view_search
-#: model_terms:ir.ui.view,arch_db:jtl_ffn_connector_by_luumos.jtl_log_lines_view_search
-#: model_terms:ir.ui.view,arch_db:jtl_ffn_connector_by_luumos.jtl_outbound_data_queue_view_search
-#: model_terms:ir.ui.view,arch_db:jtl_ffn_connector_by_luumos.jtl_product_data_queue_view_search
-#: model_terms:ir.ui.view,arch_db:jtl_ffn_connector_by_luumos.jtl_return_data_queue_view_search
-#: model_terms:ir.ui.view,arch_db:jtl_ffn_connector_by_luumos.jtl_stock_data_queue_view_search
-#: model_terms:ir.ui.view,arch_db:jtl_ffn_connector_by_luumos.view_jtl_inbound_batch_search
-#: model_terms:ir.ui.view,arch_db:jtl_ffn_connector_by_luumos.view_jtl_overage_review_search
-msgid "Group By"
-msgstr ""
-
-#. module: jtl_ffn_connector_by_luumos
 #: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_res_config_settings__luumos_jtl_po_cutoff_time
 msgid ""
 "HH:MM. Purchase orders of suppliers on aggregated nightly handling that are "
@@ -1178,6 +1222,7 @@ msgid ""
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_delivery_carrier__id
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_alert_config__id
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_connector__id
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_connector_token__id
@@ -1197,6 +1242,17 @@ msgstr ""
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_return_data_queue_line__id
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_stock_data_queue__id
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_stock_data_queue_line__id
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_product_product__id
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_project_task__id
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_purchase_order__id
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_res_config_settings__id
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_res_partner__id
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_sale_order__id
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_sale_order_line__id
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_stock_move__id
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_stock_move_line__id
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_stock_picking__id
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_stock_warehouse__id
 msgid "ID"
 msgstr ""
 
@@ -1489,6 +1545,12 @@ msgid "JTL"
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
+msgid "JTL API call failed. Reason: %s"
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
 #: model:ir.model,name:jtl_ffn_connector_by_luumos.model_luumos_jtl_alert_config
 msgid "JTL Alert Configuration"
 msgstr ""
@@ -1551,6 +1613,11 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jtl_ffn_connector_by_luumos.view_jtl_ffn_config_settings
 #: model_terms:ir.ui.view,arch_db:jtl_ffn_connector_by_luumos.view_partner_form_inherit_jtl_inbound_handling
 msgid "JTL FFN"
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
+#: model:res.groups.privilege,name:jtl_ffn_connector_by_luumos.res_groups_privilege_luumos_jtl
+msgid "JTL FFN Connector"
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
@@ -1728,6 +1795,12 @@ msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
 #. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
+msgid "JTL Scrap Stock"
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
 #: code:addons/jtl_ffn_connector_by_luumos/models/product.py:0
 msgid "JTL Scrap Sync (Manual)"
 msgstr ""
@@ -1816,6 +1889,22 @@ msgstr ""
 msgid ""
 "JTL did not answer the cancellation of outbound %(id)s (HTTP %(code)s). The "
 "delivery was not cancelled; try again later."
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
+msgid ""
+"JTL did not return the outbounds (HTTP %(status)s):\n"
+"%(body)s"
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
+msgid ""
+"JTL did not return the returns (HTTP %(status)s):\n"
+"%(body)s"
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
@@ -2541,6 +2630,12 @@ msgid "Nightly inbound batch whose reconciliation booked this overage."
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
+msgid "Nightly inbound batches"
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
 #: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_stock_picking__luumos_jtl_inbound_batch_id
 msgid ""
 "Nightly per-supplier JTL batch this picking was included in under the "
@@ -3197,6 +3292,14 @@ msgid "Reconciled"
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
+msgid ""
+"Reconciled %(rec)s, sent %(sent)s, skipped %(skipped)s, failed %(failed)s. "
+"Details are in the chatter."
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_inbound_batch__reconciled_date
 msgid "Reconciled On"
 msgstr ""
@@ -3584,6 +3687,12 @@ msgstr ""
 #. module: jtl_ffn_connector_by_luumos
 #: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_alert_config__sequence
 msgid "Sequence"
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
+msgid "Set \"Fetch Returns Since\" first."
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
@@ -4076,6 +4185,11 @@ msgid "Type of the exception activity on record."
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
+#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_overage_attach_wizard__product_uom_id
+msgid "Unit"
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
 #: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_stock_move__luumos_jtl_internal_unit_price
 msgid ""
 "Unit price used for internal transfers, based on the selected pricelist or "
@@ -4098,13 +4212,28 @@ msgid ""
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
-#: model:ir.model.fields,field_description:jtl_ffn_connector_by_luumos.field_luumos_jtl_overage_attach_wizard__product_uom_id
-msgid "UoM"
+#. odoo-python
+#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
+msgid "Unsupported HTTP method: %s"
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
 #: model_terms:ir.ui.view,arch_db:jtl_ffn_connector_by_luumos.product_product_list_view_jtl
 msgid "Update JTL Auto Sync"
+msgstr ""
+
+#. module: jtl_ffn_connector_by_luumos
+#: model:ir.model.fields,help:jtl_ffn_connector_by_luumos.field_project_task__display_name
+msgid ""
+"Use these keywords in the title to set new tasks:\n"
+"\n"
+"            #tags Set tags on the task\n"
+"            @user Assign the task to a user\n"
+"            ! Set the task a medium priority\n"
+"            !! Set the task a high priority\n"
+"            !!! Set the task a urgent priority\n"
+"\n"
+"            Make sure to use the right format and order e.g. Improve the configuration screen #feature #v16 @Mitchell !"
 msgstr ""
 
 #. module: jtl_ffn_connector_by_luumos
@@ -4362,92 +4491,4 @@ msgstr ""
 #. odoo-python
 #: code:addons/jtl_ffn_connector_by_luumos/wizard/jtl_manual_operation_wizard.py:0
 msgid "status refreshed on %s (JTL: %s, Odoo: %s)"
-msgstr ""
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-msgid "<p><i>Full report attached: %(name)s</i></p>"
-msgstr ""
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-msgid "<p>JTL return import since <b>%(since)s</b>: %(fetched)s return(s) fetched over %(pages)s page(s) — %(imported)s imported, %(skipped)s already in Odoo, %(failed)s failed (see JTL log lines).</p>"
-msgstr ""
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-msgid "<p>Sent to JTL as <b>%(inbound)s</b>: %(pickings)s receipt(s), %(skus)s SKU(s), %(units)s units.</p>"
-msgstr ""
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-msgid "Cannot apply reconcile — jtl_stock_location_id is not configured on the JTL Connector instance."
-msgstr ""
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-msgid "Cannot reconcile — jtl_stock_location_id is not configured on the JTL Connector instance."
-msgstr ""
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-msgid "Error while fetching fulfiller_id: %s"
-msgstr ""
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-msgid "JTL API call failed. Reason: %s"
-msgstr ""
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-msgid "JTL Scrap Stock"
-msgstr ""
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-msgid ""
-"JTL did not return the outbounds (HTTP %(status)s):\n"
-"%(body)s"
-msgstr ""
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-msgid ""
-"JTL did not return the returns (HTTP %(status)s):\n"
-"%(body)s"
-msgstr ""
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/tests/test_supplier_inbound_batches.py:0
-msgid "Nightly inbound batches"
-msgstr ""
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-msgid "Reconciled %(rec)s, sent %(sent)s, skipped %(skipped)s, failed %(failed)s. Details are in the chatter."
-msgstr ""
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-msgid "Set \"Fetch Returns Since\" first."
-msgstr ""
-
-#. module: jtl_ffn_connector_by_luumos
-#. odoo-python
-#: code:addons/jtl_ffn_connector_by_luumos/models/jtl_connector.py:0
-msgid "Unsupported HTTP method: %s"
 msgstr ""

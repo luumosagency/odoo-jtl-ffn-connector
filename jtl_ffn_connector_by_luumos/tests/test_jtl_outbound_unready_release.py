@@ -42,7 +42,6 @@ class TestJtlOutboundUnreadyRelease(TransactionCase):
             'location_id': self.wh.lot_stock_id.id,
             'location_dest_id': customers.id,
             'move_ids': [(0, 0, {
-                'name': self.product.name,
                 'product_id': self.product.id,
                 'product_uom_qty': 1,
                 'product_uom': self.product.uom_id.id,

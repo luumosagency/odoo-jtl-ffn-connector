@@ -169,13 +169,13 @@ class JTLReturnDataQueueLine(models.Model):
                 "extraLine": partner.street2 or "",
                 "extraAddressLine": partner.street2 or "",
                 "state": partner.state_id.name or "",
-                "mobile": partner.mobile or "",
+                "mobile": "",
             },
             "items": [],
             "contact": partner.name,
         }
 
-        for move in picking.move_ids_without_package:
+        for move in picking.move_ids:
             delivery_move = delivery.move_ids.filtered(
                 lambda m: m.product_id.id == move.product_id.id)[:1]
             payload["items"].append({
@@ -314,8 +314,8 @@ class JTLReturnDataQueueLine(models.Model):
                 # delivery. A mismatch means the payload's outboundItemId lookup
                 # in _prepare_return_payload would silently pick the wrong move
                 # (or an empty one), and JTL would reject.
-                valid_products = delivery.move_ids_without_package.mapped('product_id')
-                invalid_moves = picking.move_ids_without_package.filtered(lambda m: m.product_id not in valid_products)
+                valid_products = delivery.move_ids.mapped('product_id')
+                invalid_moves = picking.move_ids.filtered(lambda m: m.product_id not in valid_products)
                 if invalid_moves:
                     msg = f'{delivery.name} - This return contains products not in related delivery order'
                     line.write({'state': 'failed'})
@@ -791,7 +791,7 @@ class JTLReturnDataQueueLine(models.Model):
             delivery = (Picking.search(
                 [('luumos_jtl_outbound_inbound_id', '=', item['outboundId'])], limit=1)
                 if item.get('outboundId') else Picking)
-            moves = delivery.move_ids_without_package.filtered(
+            moves = delivery.move_ids.filtered(
                 lambda m: m.product_id == product and m.state == 'done')
             # The outbound item JTL names first: it is our delivery move id.
             moves = moves.sorted(
@@ -995,7 +995,7 @@ class JTLReturnDataQueueLine(models.Model):
         # from the note matcher, which may have resolved the order without
         # an outbound at all; there the product search below stands.
         outbound_moves = (
-            outbound.move_ids_without_package.filtered(
+            outbound.move_ids.filtered(
                 lambda m: m.state != 'cancel')
             if outbound else self.env['stock.move']
         )
@@ -1249,7 +1249,7 @@ class JTLReturnDataQueueLine(models.Model):
             # Step 1 — the outbound printed on the slip. The common case:
             # right slip, right shoe, nothing else to do.
             covered_here = False
-            for move in delivery.move_ids_without_package:
+            for move in delivery.move_ids:
                 if move.product_id != product:
                     continue
                 remaining = self._jtl_remaining_return_qty(move) - claimed_on(move)
@@ -1669,7 +1669,7 @@ class JTLReturnDataQueueLine(models.Model):
             ('Sales order', sale.name or ''),
             ('Customer', partner.display_name or ''),
             ('Email', partner.email or ''),
-            ('Phone', partner.phone or partner.mobile or ''),
+            ('Phone', partner.phone or ''),
             ('JTL note', ' / '.join(n for n in (
                 return_data.get('internalNote'),
                 return_data.get('externalNote'),
@@ -2117,7 +2117,6 @@ class JTLReturnDataQueueLine(models.Model):
             'luumos_jtl_last_sync_date': fields.Datetime.now(),
         }])
         move_model.create([{
-            'name': product.display_name,
             'product_id': product.id,
             'product_uom_qty': item.get("quantity", 0.0),
             'product_uom': product.uom_id.id,

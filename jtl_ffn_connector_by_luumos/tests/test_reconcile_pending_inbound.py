@@ -45,7 +45,6 @@ class TestReconcilePendingInbound(TransactionCase):
             'location_id': self.supplier_loc.id,
             'location_dest_id': (dest or self.jtl_loc).id,
             'move_ids': [(0, 0, {
-                'name': product.name,
                 'product_id': product.id,
                 'product_uom_qty': 4,
                 'product_uom': product.uom_id.id,

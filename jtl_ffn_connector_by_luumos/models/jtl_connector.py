@@ -1640,7 +1640,7 @@ class JTLConnector(models.Model):
         if status_set:
             pending = pending.filtered(
                 lambda p: (p.luumos_jtl_shipping_status or '').strip().lower() in status_set)
-        return set(pending.move_ids_without_package.mapped('product_id').ids)
+        return set(pending.move_ids.mapped('product_id').ids)
 
     def _reconcile_build_diff(self, jtl_by_jfsku, odoo_by_jfsku, staleness_days,
                               pending_inbound_product_ids=None):
@@ -2465,7 +2465,7 @@ class JTLConnector(models.Model):
         which keeps a real back-reference; Phase 3 distributes receipts FIFO
         by SKU across the batch pickings, not by item id."""
         self.ensure_one()
-        moves = pickings.move_ids_without_package.filtered(
+        moves = pickings.move_ids.filtered(
             lambda m: m.state not in ('done', 'cancel') and m.product_uom_qty > 0
         ).sorted(key=lambda m: (m.picking_id.create_date or fields.Datetime.now(), m.picking_id.id, m.id))
         per_product = {}
@@ -2612,7 +2612,7 @@ class JTLConnector(models.Model):
             return 'skipped', detail, logs
         ready = self.env['stock.picking']
         for picking in pickings:
-            missing = picking.move_ids_without_package.filtered(lambda m: not m.product_id.luumos_jtl_external_id)
+            missing = picking.move_ids.filtered(lambda m: not m.product_id.luumos_jtl_external_id)
             if missing:
                 names = ', '.join(missing.mapped('product_id.name'))
                 logs |= self._inbound_batch_log(
@@ -2770,7 +2770,7 @@ class JTLConnector(models.Model):
                 # return_id from sale_id → JTL-synced outbound also lives there,
                 # and enqueueing here unconditionally lets those
                 # returns recover instead of being pre-emptively failed.
-                if picking.move_ids_without_package:
+                if picking.move_ids:
                     self.env['luumos.jtl.return.data.queue.line'].create([{
                         'jtl_instance_id': instance.id,
                         'jtl_return_queue_id': queue.id,
@@ -2947,7 +2947,7 @@ class JTLConnector(models.Model):
     #             failed_logs |= log
     #             continue
     #
-    #         missing_products = picking.move_ids_without_package.filtered(
+    #         missing_products = picking.move_ids.filtered(
     #             lambda m: not m.product_id.luumos_jtl_external_id)
 
 

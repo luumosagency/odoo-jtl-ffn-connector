@@ -34,7 +34,6 @@ class TestJtlStockImportFloor(TransactionCase):
             'location_dest_id': self.dest.id,
             'move_type': 'one',
             'move_ids': [(0, 0, {
-                'name': self.product.name,
                 'product_id': self.product.id,
                 'product_uom_qty': qty,
                 'product_uom': self.product.uom_id.id,

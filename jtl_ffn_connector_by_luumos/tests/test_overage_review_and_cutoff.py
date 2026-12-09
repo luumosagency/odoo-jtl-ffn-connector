@@ -72,7 +72,7 @@ class TestOverageReviewAndCutoff(TransactionCase):
         })
         cls.user_proc = env['res.users'].create({
             'name': 'Procurement P4', 'login': 'proc_16743', 'email': 'proc@example.com',
-            'groups_id': [(6, 0, [env.ref('base.group_user').id,
+            'group_ids': [(6, 0, [env.ref('base.group_user').id,
                                   env.ref('purchase.group_purchase_user').id])],
         })
         cls.tonight = date(2026, 10, 16)
@@ -87,7 +87,6 @@ class TestOverageReviewAndCutoff(TransactionCase):
             'location_id': self.supplier_loc.id,
             'location_dest_id': self.stock_loc.id,
             'move_ids': [(0, 0, {
-                'name': product.name,
                 'product_id': product.id,
                 'product_uom_qty': qty,
                 'product_uom': product.uom_id.id,
