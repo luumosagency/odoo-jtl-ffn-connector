@@ -4,10 +4,10 @@ An open-source connector between **Odoo 18** and the **JTL Fulfillment
 Network (FFN)**: products, deliveries, purchase receipts, stock and customer
 returns kept in step between Odoo and your JTL fulfiller.
 
-<picture>
+<p><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.png">
   <img src="docs/banner-light.png" alt="JTL, connected to Odoo by Luumos" width="100%">
-</picture>
+</picture></p>
 
 Moving to a JTL fulfiller while your shop keeps shipping, or need it adapted
 to your business? See [Work with Luumos](#work-with-luumos).
