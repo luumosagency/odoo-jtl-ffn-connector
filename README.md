@@ -1,7 +1,7 @@
 # JTL Fulfillment Network Connector for Odoo, by Luumos
 
-An open-source connector between **Odoo 20** and the **JTL Fulfillment
-Network (FFN)**: products, deliveries, purchase receipts, stock and customer
+An open-source connector between **Odoo 18, 19 and 20** and the **JTL
+Fulfillment Network (FFN)**: products, deliveries, purchase receipts, stock and customer
 returns kept in step between Odoo and your JTL fulfiller.
 
 Moving to a JTL fulfiller while your shop keeps shipping, or need it adapted
@@ -10,6 +10,19 @@ to your business? See [Work with Luumos](#work-with-luumos).
 > **Status: pre-release.** The code is being prepared for its first tagged
 > release. Until that tag exists, expect breaking changes and do not install it
 > on a production database.
+
+## Versions
+
+The connector is available for Odoo 18, 19 and 20, with the same features.
+Each Odoo version has its own branch. You are on the branch for **Odoo 20**.
+
+| Odoo | Branch | Python | PostgreSQL |
+|------|--------|--------|------------|
+| 18.0 | [`18.0`](https://github.com/luumosagency/odoo-jtl-ffn-connector/tree/18.0) | 3.10 to 3.14 | 12 or newer |
+| 19.0 | [`19.0`](https://github.com/luumosagency/odoo-jtl-ffn-connector/tree/19.0) | 3.10 to 3.14 | 13 or newer |
+| 20.0 | [`20.0`](https://github.com/luumosagency/odoo-jtl-ffn-connector/tree/20.0) | 3.12 to 3.14 | 16 or newer |
+
+Python and PostgreSQL versions are those Odoo itself requires.
 
 ## What it does
 
@@ -54,8 +67,6 @@ to your business? See [Work with Luumos](#work-with-luumos).
 
 ## Requirements
 
-Each Odoo version has its own branch: [`18.0`](https://github.com/luumosagency/odoo-jtl-ffn-connector/tree/18.0), [`19.0`](https://github.com/luumosagency/odoo-jtl-ffn-connector/tree/19.0) and [`20.0`](https://github.com/luumosagency/odoo-jtl-ffn-connector/tree/20.0). Use the branch that matches your Odoo.
-
 - Odoo 20.0 (Community or Enterprise) with Sales, Purchase, Inventory,
   Invoicing and Project
 - Python packages `requests` and `xlsxwriter`
@@ -73,16 +84,16 @@ odoo-bin -d <database> -i jtl_ffn_connector_by_luumos
 Then, in Odoo:
 
 1. **JTL > Instance:** enter the client id, client secret and redirect URI of
-   your JTL app, then press **Connect** and sign in at JTL. The redirect URI
+   your JTL app, then press **Authorize** and sign in at JTL. The redirect URI
    is `https://<your-odoo>/luumos_jtl/oauth/callback`.
 2. On the instance, choose the JTL warehouse and fulfiller, the Odoo
    warehouse and stock location, the operation types for deliveries, receipts
    and returns, the return locations and the time zone of your fulfiller.
 3. Map your carriers to JTL shipping methods.
-4. **Settings > JTL:** queue clean-up, purchase order cutoff, the project for
-   return-to-sender tasks and the alert recipients.
-5. **Settings > Technical > Scheduled Actions:** activate the JTL jobs you
-   need.
+4. **JTL > Configuration > Settings:** queue clean-up, purchase order cutoff,
+   the project for return-to-sender tasks and who is alerted in Discuss. Who
+   is alerted by e-mail is set on the instance.
+5. **JTL > Configuration > Crons:** activate the JTL jobs you need.
 
 One instance per database: the connector talks to one JTL merchant account.
 
@@ -98,7 +109,7 @@ installs with it. On a Shopify order it:
 - credits returns from the right lines, Shopify discount lines included;
 - reports a JTL return to Shopify with the reason mapped to Shopify's return
   reasons, and lets Shopify refund the credit note;
-- finds the order of a return by its Shopify order name in the parcel notes.
+- finds the order of a return by its Shopify order name in the parcel notes;
 - leaves orders paid on a marketplace out of Shopify: their returns are
   refunded on the marketplace's journal, never by Shopify.
 
